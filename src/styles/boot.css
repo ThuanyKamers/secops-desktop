@@ -23,7 +23,7 @@
 .cyber .mono { font-family: var(--f-mono); }
 .cyber.os-windows { --tint: #38bdf8; }
 .cyber.os-macos { --tint: #e879f9; }
-.cyber.os-linux { --tint: #fb923c; }
+.cyber.os-linux { --tint: #1793d1; }
 
 .boot {
   overflow-x: hidden;
@@ -255,7 +255,7 @@
 }
 .os-card-windows { --tint: #38bdf8; }
 .os-card-macos { --tint: #e879f9; }
-.os-card-linux { --tint: #fb923c; }
+.os-card-linux { --tint: #1793d1; }
 .os-card:hover, .os-card:focus-visible { border-color: var(--tint); box-shadow: inset 0 0 0 1px var(--tint), 0 0 30px color-mix(in srgb, var(--tint) 25%, transparent); outline: none; }
 .os-card.selected { border-color: color-mix(in srgb, var(--tint) 60%, transparent); }
 .osc-code { grid-column: 1 / -1; font-family: var(--f-mono); font-size: 10px; letter-spacing: 2px; color: var(--c-fg-2); margin-bottom: 6px; }

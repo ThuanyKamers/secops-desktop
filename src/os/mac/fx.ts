@@ -97,3 +97,12 @@ export function onWindowRequest(fn: (app: AppId, action: WindowAction) => void) 
   bus.addEventListener('req', h)
   return () => bus.removeEventListener('req', h)
 }
+
+/** Hyprland-style: the window shrinks and fades out (used for minimize on Linux). */
+export function popoutFx(el: HTMLElement) {
+  if (reducedMotion()) return null
+  return el.animate(
+    [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(24px) scale(0.86)' }],
+    { duration: 220, easing: 'cubic-bezier(0.5, 0, 0.75, 0)', fill: 'forwards' },
+  )
+}
