@@ -68,6 +68,7 @@ export const ui = {
     aboutNet: "Réseau",
     cc: { title: "Centre de contrôle", wifi: "Wi-Fi", on: "Activé", off: "Désactivé", focus: "Ne pas déranger", display: "Écran", sound: "Son" },
   },
+  linux: { launcher: "Lanceur d'apps", search: "Rechercher des apps…", noMatch: "Aucune app trouvée", noWindows: "Aucune fenêtre", agent: "Agent de sécurité" },
   taskbar: { start: 'Démarrer', logout: 'Se déconnecter', language: 'Langue' },
   tracks: {
     soc: { name: 'Opérations de sécurité (SOC)', desc: 'Triez les alertes, enquêtez dans le SIEM, contenez les menaces et rédigez des rapports.' },

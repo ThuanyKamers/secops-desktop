@@ -7,6 +7,7 @@ import { APP_COMPONENTS } from '../apps'
 import { AppIcon } from './AppIcon'
 import { Window } from './Window'
 import { MacShell, MacWallpaper } from './mac/MacShell'
+import { ArchWallpaper, LinuxShell } from './linux/LinuxShell'
 
 const ALL_APPS: AppId[] = ['missions', 'wiki', 'soc', 'siem', 'intel', 'firewall', 'directory', 'notes', 'profile']
 
@@ -86,34 +87,6 @@ function WindowsTaskbar() {
   )
 }
 
-function LinuxBars() {
-  const { t } = useTranslation()
-  const windows = useGame((s) => s.windows)
-  const { toggleMin, openApp, logout } = useGame.getState()
-  return (
-    <>
-      <header className="menubar linux-topbar">
-        <div className="mb-left"><span className="activities">{t('taskbar.start')}</span></div>
-        <div className="mb-center"><Clock withDate /></div>
-        <div className="mb-right">
-          <LangSelect className="compact" />
-          <button className="mb-power" onClick={logout} title={t('taskbar.logout')}>⏻</button>
-        </div>
-      </header>
-      <nav className="dock linux-dock">
-        {ALL_APPS.map((a) => {
-          const w = windows.find((x) => x.app === a)
-          return (
-            <button key={a} className={`dock-app ${w ? 'open' : ''}`} title={t(`apps.${a}`)} onClick={() => (w ? toggleMin(a) : openApp(a))}>
-              <AppIcon app={a} size={40} />
-            </button>
-          )
-        })}
-      </nav>
-    </>
-  )
-}
-
 export function Desktop() {
   const { t } = useTranslation()
   const os = useGame((s) => s.os)!
@@ -122,6 +95,7 @@ export function Desktop() {
   return (
     <div className={`desktop os-${os}`}>
       {os === 'macos' && <MacWallpaper />}
+      {os === 'linux' && <ArchWallpaper />}
       {/* Linux and macOS launch apps from the dock, like the real systems; only Windows has desktop shortcuts */}
       {os === 'windows' && (
       <div className="desktop-icons">
@@ -143,7 +117,7 @@ export function Desktop() {
       })}
       {os === 'windows' && <WindowsTaskbar />}
       {os === 'macos' && <MacShell apps={ALL_APPS} />}
-      {os === 'linux' && <LinuxBars />}
+      {os === 'linux' && <LinuxShell apps={ALL_APPS} />}
     </div>
   )
 }
