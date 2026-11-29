@@ -37,6 +37,7 @@ export const ui = {
     directory: 'Directory',
     profile: "Profile",
     notes: 'Notes',
+    terminal: 'Terminal',
   },
   window: { close: 'Close', minimize: 'Minimize', maximize: 'Maximize' },
   mac: {
@@ -187,6 +188,7 @@ export const ui = {
     newBadges: "New badges unlocked",
     profile: "View profile",
   },
+  terminal: { output: 'Terminal output', input: 'Command line' },
   notes: {
     placeholder: 'Write down IPs, usernames, times and anything you find. Notes are saved in this browser.',
     clear: 'Clear',
@@ -456,5 +458,68 @@ Answer the five Ws:
 Also list the **indicators of compromise (IOCs)**: IPs, domains, hashes, accounts, and the **actions already taken** (blocked, locked...).
 
 Write it so someone who has not seen the alert understands it in one minute.`,
+  },
+  terminal: {
+    title: 'Terminal cheat sheet',
+    body: `# Terminal cheat sheet
+
+Servers that are not in the SIEM are investigated over **SSH**, with plain Linux commands. These are the ones you will use most.
+
+## Connect and move around
+| Command | What it does |
+|---|---|
+| \`ssh analyst@web-01.orbitae.example\` | open a session on a server |
+| \`pwd\` | where am I? |
+| \`ls -lh\` | list files with size, owner and date |
+| \`cd /var/log/nginx\` | go to a folder (\`cd ..\` up, \`cd ~\` home) |
+| \`exit\` | close the session |
+
+## Read files
+| Command | What it does |
+|---|---|
+| \`cat file\` | print the whole file |
+| \`head -n 20 file\` | first 20 lines |
+| \`tail -n 20 file\` | last 20 lines |
+| \`wc -l file\` | count lines |
+
+## Search
+| Command | What it does |
+|---|---|
+| \`grep 203.0.113.9 file\` | lines containing the text |
+| \`grep -i union file\` | ignore upper/lower case |
+| \`grep -c pattern file\` | only count matching lines |
+| \`grep -v healthz file\` | lines that do **not** match |
+
+\`grep -E 'UNION|SLEEP' file\` matches either pattern.
+
+## Combine with pipes
+The pipe \`|\` sends the output of one command into the next. This is the classic "top talkers" line: take the first field (the IP), sort, count duplicates, sort by count:
+
+\`\`\`
+awk '{print $1}' access.log | sort | uniq -c | sort -rn | head
+\`\`\`
+
+- \`awk '{print $1, $9}'\` prints fields 1 and 9 (fields are split by spaces).
+- \`awk -F'"' '{print $6}'\` splits on quotes instead: in a web log, field 6 is the User-Agent.
+- \`awk '$9 == 500'\` keeps only lines whose 9th field is 500.
+- \`cut -d' ' -f1\` is another way to take the first field.
+- \`sort -u\` removes duplicates, \`uniq -c\` counts them (after \`sort\`).
+
+## System state
+| Command | What it does |
+|---|---|
+| \`ps aux\` | running processes |
+| \`ss -tunap\` | network connections and listening ports |
+| \`last\` | who logged in, from where |
+| \`crontab -l\` | scheduled jobs of the current user |
+| \`sha256sum file\` | file hash, to check in Threat Intel |
+
+## Keyboard
+- **Tab** completes commands and file names.
+- **Up / Down** walk through your previous commands.
+- **Ctrl+L** clears the screen, **Ctrl+C** cancels the line.
+- \`help\` lists every command this terminal knows.
+
+> You only have read access on production servers. Look, count, copy the evidence into your report: never change anything.`,
   },
 }

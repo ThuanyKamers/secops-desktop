@@ -1,5 +1,6 @@
 import type { Mission, Track } from '../core/types'
 import { soc01 } from './missions/soc-01-vpn-bruteforce/mission'
+import { soc02 } from './missions/soc-02-web-sqli/mission'
 
 // Tracks are the career areas. Add a mission to a track by creating a folder under
 // content/missions/ and listing it below; the desktop and apps pick it up automatically.
@@ -11,7 +12,7 @@ export const TRACKS: Track[] = [
   { id: 'grc', nameKey: 'tracks.grc.name', descKey: 'tracks.grc.desc', icon: '📋', available: false },
 ]
 
-export const MISSIONS: Mission[] = [soc01]
+export const MISSIONS: Mission[] = [soc01, soc02]
 
 export function getMission(id: string): Mission | undefined {
   return MISSIONS.find((m) => m.id === id)

@@ -94,6 +94,7 @@ const DEFAULT_SIZE: Partial<Record<AppId, { w: number; h: number }>> = {
   firewall: { w: 640, h: 480 },
   directory: { w: 760, h: 500 },
   notes: { w: 460, h: 440 },
+  terminal: { w: 860, h: 520 },
   profile: { w: 640, h: 560 },
 }
 

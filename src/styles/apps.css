@@ -71,6 +71,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .md h1 { font-size: 22px; margin: 0 0 12px; }
 .md h2 { font-size: 16px; margin: 22px 0 6px; }
 .md h3 { font-size: 14px; }
+.md td code { white-space: nowrap; }
 .md code { background: var(--bg-3); padding: 1px 5px; border-radius: 4px; font-family: var(--mono); font-size: 0.9em; }
 .md blockquote { margin: 12px 0; padding: 8px 14px; border-left: 4px solid var(--accent); background: var(--bg-2); border-radius: 0 6px 6px 0; }
 .md table { border-collapse: collapse; margin: 10px 0; font-size: 13px; }
@@ -303,3 +304,37 @@ button.pf-avatar { border: 0; padding: 0; font: inherit; }
   .xp-gain, .level-up, .confetti i, .streak-chip.at-risk { animation: none; }
   .confetti { display: none; }
 }
+
+/* fenced code in wiki pages */
+.md pre.md-code { margin: 10px 0; padding: 10px 14px; background: #0f172a; color: #e2e8f0; border-radius: 6px; overflow-x: auto; font-size: 12.5px; line-height: 1.55; }
+.md pre.md-code code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+/* ---------- Terminal ---------- */
+.term-app {
+  --t-bg: #1a1b26; --t-fg: #c0caf5; --t-user: #9ece6a; --t-path: #7aa2f7; --t-caret: #c0caf5;
+  padding: 0; height: 100%; display: flex; flex-direction: column; background: var(--t-bg); color: var(--t-fg); cursor: text;
+}
+.term-linux { --t-bg: rgba(26, 27, 38, 0.94); }
+.term-macos { --t-bg: #1e1e1e; --t-fg: #e6e6e6; --t-caret: #e6e6e6; }
+.term-windows { --t-bg: #0c0c0c; --t-fg: #cccccc; --t-user: #16c60c; --t-path: #3b78ff; --t-caret: #cccccc; }
+.term-screen { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 12px 12px; font-size: 13px; line-height: 1.45; }
+.term-macos .term-screen { font-family: 'SF Mono', Menlo, var(--mono); font-size: 12.5px; padding: 4px 6px 10px; }
+.term-windows .term-screen { font-family: 'Cascadia Mono', 'Cascadia Code', Consolas, var(--mono); }
+.term-line { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.45em; }
+.term-input-line { display: flex; align-items: baseline; white-space: pre; }
+.term-input { flex: 1; min-width: 40px; background: transparent; border: 0; outline: 0; padding: 0; margin: 0; color: var(--t-fg); font: inherit; caret-color: var(--t-caret); caret-shape: block; }
+.term-input:focus-visible { outline: 0; }
+.tp-user { color: var(--t-user); font-weight: 600; }
+.tp-path { color: var(--t-path); font-weight: 600; }
+.term-macos .tp-user, .term-macos .tp-path { color: inherit; font-weight: 400; }
+.term-linux .term-input-line .tp-user, .term-linux .term-line .tp-user { color: #7dcfff; }
+.ab { font-weight: 700; }
+.ac30 { color: #414868; } .ac31 { color: #f7768e; } .ac32 { color: #9ece6a; } .ac33 { color: #e0af68; }
+.ac34 { color: #7aa2f7; } .ac35 { color: #bb9af7; } .ac36 { color: #7dcfff; } .ac37 { color: #c0caf5; } .ac90 { color: #737aa2; }
+.term-windows .ac31 { color: #e74856; } .term-windows .ac32 { color: #16c60c; } .term-windows .ac34 { color: #3b78ff; } .term-windows .ac35 { color: #b4009e; } .term-windows .ac36 { color: #61d6d6; }
+.term-macos .ac31 { color: #ff6b6b; } .term-macos .ac34 { color: #6cb6ff; } .term-macos .ac32 { color: #5fd068; } .term-macos .ac35 { color: #d38aea; } .term-macos .ac36 { color: #4fd1dc; }
+.tp-pwsh { color: var(--t-fg); }
+.term-tabs { display: flex; align-items: flex-end; gap: 2px; padding: 6px 8px 0; background: #202020; font: 12px 'Segoe UI', system-ui, sans-serif; user-select: none; }
+.term-tab { display: inline-flex; align-items: center; gap: 8px; max-width: 280px; padding: 7px 10px 7px 12px; background: #0c0c0c; color: #e5e5e5; border-radius: 6px 6px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.term-tab-x { margin-left: 6px; color: #9a9a9a; }
+.term-tab-add { padding: 6px 8px; color: #b5b5b5; }
