@@ -10,6 +10,8 @@ import { Directory } from './Directory'
 import { Notes } from './Notes'
 import { Profile } from './Profile'
 import { Terminal } from './Terminal'
+import { Chat } from './Chat'
+import { Forum } from './Forum'
 
 export const APP_COMPONENTS: Record<AppId, ComponentType> = {
   missions: Missions,
@@ -22,4 +24,6 @@ export const APP_COMPONENTS: Record<AppId, ComponentType> = {
   notes: Notes,
   profile: Profile,
   terminal: Terminal,
+  chat: Chat,
+  forum: Forum,
 }

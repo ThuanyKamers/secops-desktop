@@ -38,6 +38,8 @@ export const ui = {
     profile: "Profil",
     notes: 'Notizen',
     terminal: 'Terminal',
+    chat: "Chat",
+    forum: "Forum",
   },
   window: { close: 'Schließen', minimize: 'Minimieren', maximize: 'Maximieren' },
   mac: {
@@ -189,6 +191,89 @@ export const ui = {
     profile: "Profil ansehen",
   },
   terminal: { output: 'Terminalausgabe', input: 'Befehlszeile' },
+  community: {
+    "mod": "Mod",
+    "modHint": "Moderatorin des Spiels",
+    "edited": "bearbeitet",
+    "loading": "Wird geladen…",
+    "loadError": "Der Server ist nicht erreichbar. Versuch es gleich noch einmal.",
+    "signInToPost": "Gäste können mitlesen. Melde dich an, um zu posten.",
+    "signIn": "Anmelden",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "confirmDelete": "Zum Löschen klicken",
+    "ban": "Sperren",
+    "unban": "Entsperren",
+    "confirmBan": "Zum Sperren klicken",
+    "confirmUnban": "Zum Entsperren klicken",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "editPlaceholder": "Text bearbeiten",
+    "charsLeft_one": "Noch {{count}} Zeichen",
+    "charsLeft_other": "Noch {{count}} Zeichen",
+    "errors": {
+      "rate_limited": "Du postest zu schnell. Warte kurz und versuch es noch einmal.",
+      "banned": "Dein Konto kann hier nicht mehr posten.",
+      "thread_locked": "Dieses Thema ist geschlossen und nimmt keine Antworten mehr an.",
+      "not_moderator": "Das dürfen nur Moderatoren.",
+      "failed": "Das hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal."
+    }
+  },
+  chat: {
+    "rooms": "Kanäle",
+    "room": {
+      "general": "allgemein",
+      "help": "hilfe",
+      "offtopic": "off-topic"
+    },
+    "topic": {
+      "general": "Austausch mit anderen Analysten",
+      "help": "Bei einer Mission festgefahren? Frag hier, ohne die Lösung zu verraten",
+      "offtopic": "Alles andere zu Security und Karriere"
+    },
+    "empty": "Noch keine Nachrichten. Sag Hallo.",
+    "placeholder": "Nachricht an #{{room}}",
+    "send": "Senden"
+  },
+  forum: {
+    "categories": "Kategorien",
+    "all": "Alle Themen",
+    "allDesc": "Fragen, Tipps und Feedback der Spieler",
+    "cat": {
+      "general": "Allgemein",
+      "help": "Hilfe",
+      "missions": "Missionen",
+      "feedback": "Feedback"
+    },
+    "catDesc": {
+      "general": "Security, Tools und Karriere",
+      "help": "Fragen zum Spiel und seiner Bedienung",
+      "missions": "Sprich über eine Mission. Spoiler im Titel kennzeichnen",
+      "feedback": "Ideen und Fehlerberichte zum Spiel"
+    },
+    "newThread": "Neues Thema",
+    "newTitle": "Thema eröffnen",
+    "back": "Zurück",
+    "category": "Kategorie",
+    "titleLabel": "Titel",
+    "titlePlaceholder": "Deine Frage in einer Zeile",
+    "titleRule": "Der Titel braucht {{min}} bis {{max}} Zeichen.",
+    "bodyPlaceholder": "Beschreib, was du versucht hast und wo du hängst. Nur Text.",
+    "guidelines": "Sei freundlich, bleib beim Spiel und poste nie echte Passwörter, Schlüssel oder persönliche Daten.",
+    "publish": "Veröffentlichen",
+    "empty": "Hier gibt es noch keine Themen. Eröffne das erste.",
+    "gone": "Dieses Thema wurde gelöscht.",
+    "pinned": "Angeheftet",
+    "locked": "Geschlossen",
+    "pin": "Anheften",
+    "unpin": "Lösen",
+    "lock": "Schließen",
+    "unlock": "Öffnen",
+    "replies_one": "{{count}} Antwort",
+    "replies_other": "{{count}} Antworten",
+    "reply": "Antworten",
+    "replyPlaceholder": "Antwort schreiben"
+  },
   notes: {
     placeholder: 'Notiere IPs, Benutzernamen, Zeiten und alles, was du findest. Notizen werden in diesem Browser gespeichert.',
     clear: 'Leeren',

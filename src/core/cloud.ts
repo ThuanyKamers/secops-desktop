@@ -50,7 +50,7 @@ export const useAccount = create<AccountState>(() => ({
 
 let clientPromise: Promise<SupabaseClient> | null = null
 
-function client(): Promise<SupabaseClient> {
+export function client(): Promise<SupabaseClient> {
   clientPromise ??= import('@supabase/supabase-js').then(({ createClient }) =>
     createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: true } }),
   )
