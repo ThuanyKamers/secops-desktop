@@ -4,7 +4,6 @@ export const ui = {
     subtitle: 'Un jeu de formation pratique en cybersécurité. Réalisez de vraies tâches de sécurité sur un poste de travail simulé, guidé par le même type de documentation que les équipes utilisent au quotidien.',
     chooseOs: 'Choisissez votre poste de travail',
     language: 'Langue',
-    start: 'Allumer',
     footer: 'Projet de portfolio de Thuany Kamers',
     tag: "Simulateur d'entraînement SOC",
     status: "Systèmes en ligne",
@@ -12,6 +11,12 @@ export const ui = {
     boot: "Démarrer",
     stats: { missions: "Missions", tracks: "Parcours métier", languages: "Langues" },
     os: { windows: 'Windows', macos: 'macOS', linux: 'Linux' },
+  },
+  seq: {
+    title: "Démarrage du poste {{os}}",
+    granted: "Accès autorisé",
+    skip: "Échap pour passer",
+    secure: "Connexion sécurisée",
   },
   login: {
     user: 'Analyste sécurité',
@@ -46,7 +51,6 @@ export const ui = {
     title: 'Centre de formation',
     intro: 'Bienvenue chez Orbitae Logistics. Choisissez une mission. Chacune arrive comme un vrai travail : un ticket, un runbook dans le Wiki et les outils de votre bureau.',
     comingSoon: 'Bientôt disponible',
-    start: 'Lancer la mission',
     restart: 'Recommencer',
     resume: 'Reprendre',
     abandon: 'Abandonner la mission',
