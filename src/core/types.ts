@@ -16,6 +16,7 @@ export type AppId =
   | 'directory'
   | 'notes'
   | 'terminal'
+  | 'feedback'
 
 export interface Track {
   id: string
