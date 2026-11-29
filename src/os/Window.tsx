@@ -4,11 +4,16 @@ import { useGame, type WindowState } from '../core/store'
 import { AppIcon } from './AppIcon'
 import { closeFx, genieFx, launchFx, onWindowRequest, popoutFx, zoomFx } from './mac/fx'
 
+type Edge = 'n' | 's' | 'e' | 'w' | 'ne' | 'nw' | 'se' | 'sw'
+const EDGES: Edge[] = ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw']
+const MIN_W = 380
+const MIN_H = 260
+
 export function Window({ win, children }: { win: WindowState; children: ReactNode }) {
   const { t } = useTranslation()
   const os = useGame((s) => s.os)
   const isTop = useGame((s) => s.zTop === win.z)
-  const { focusApp, closeApp, toggleMin, toggleMax, moveApp } = useGame.getState()
+  const { focusApp, closeApp, toggleMin, toggleMax, moveApp, resizeApp } = useGame.getState()
   const drag = useRef<{ dx: number; dy: number } | null>(null)
   const ref = useRef<HTMLElement>(null)
   const anim = useRef<Animation | null>(null)
@@ -79,6 +84,37 @@ export function Window({ win, children }: { win: WindowState; children: ReactNod
   }
   const onPointerUp = () => { drag.current = null }
 
+  // ---- resizing from any edge or corner ----
+  const resize = useRef<{ edge: Edge; px: number; py: number; box: { x: number; y: number; w: number; h: number } } | null>(null)
+  const topLimit = mac ? 25 : linux ? 46 : 0
+  const onResizeDown = (edge: Edge) => (e: React.PointerEvent) => {
+    e.stopPropagation()
+    focusApp(win.app)
+    resize.current = { edge, px: e.clientX, py: e.clientY, box: { x: win.x, y: win.y, w: win.w, h: win.h } }
+    ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+  }
+  const onResizeMove = (e: React.PointerEvent) => {
+    const r = resize.current
+    if (!r) return
+    const dx = e.clientX - r.px
+    const dy = e.clientY - r.py
+    let { x, y, w, h } = r.box
+    if (r.edge.includes('e')) w = Math.max(MIN_W, Math.min(window.innerWidth - x, w + dx))
+    if (r.edge.includes('s')) h = Math.max(MIN_H, Math.min(window.innerHeight - y, h + dy))
+    if (r.edge.includes('w')) {
+      const nx = Math.max(0, Math.min(x + w - MIN_W, x + dx))
+      w += x - nx
+      x = nx
+    }
+    if (r.edge.includes('n')) {
+      const ny = Math.max(topLimit, Math.min(y + h - MIN_H, y + dy))
+      h += y - ny
+      y = ny
+    }
+    resizeApp(win.app, { x, y, w, h })
+  }
+  const onResizeUp = () => { resize.current = null }
+
   const controls = (
     <div className="win-controls">
       <button className="wc wc-min" aria-label={t('window.minimize')} title={t('window.minimize')} onClick={minimize} />
@@ -109,6 +145,17 @@ export function Window({ win, children }: { win: WindowState; children: ReactNod
         {!mac && controls}
       </header>
       <div className="win-body">{children}</div>
+      {!maximized && EDGES.map((edge) => (
+        <div
+          key={edge}
+          className={`win-rs rs-${edge}`}
+          aria-hidden
+          onPointerDown={onResizeDown(edge)}
+          onPointerMove={onResizeMove}
+          onPointerUp={onResizeUp}
+          onPointerCancel={onResizeUp}
+        />
+      ))}
     </section>
   )
 }
