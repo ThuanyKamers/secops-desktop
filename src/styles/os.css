@@ -128,3 +128,31 @@
   .tb-right { display: none; }
   .tb-start, .tb-app { width: 36px; }
 }
+
+/* ---------- Window resize handles (inside the edges, since .window clips) ---------- */
+.win-rs { position: absolute; z-index: 5; touch-action: none; }
+.rs-n, .rs-s { left: 10px; right: 10px; height: 6px; cursor: ns-resize; }
+.rs-n { top: 0; } .rs-s { bottom: 0; }
+.rs-e, .rs-w { top: 10px; bottom: 10px; width: 6px; cursor: ew-resize; }
+.rs-e { right: 0; } .rs-w { left: 0; }
+.rs-ne, .rs-nw, .rs-se, .rs-sw { width: 12px; height: 12px; }
+.rs-ne { top: 0; right: 0; cursor: nesw-resize; } .rs-sw { bottom: 0; left: 0; cursor: nesw-resize; }
+.rs-nw { top: 0; left: 0; cursor: nwse-resize; } .rs-se { bottom: 0; right: 0; cursor: nwse-resize; }
+
+/* ---------- "Switch OS" button, present in every system's bar ---------- */
+.switch-os { display: inline-flex; align-items: center; gap: 6px; border: 0; cursor: pointer; font: inherit; white-space: nowrap; }
+.switch-os svg { width: 15px; height: 15px; flex: none; }
+.tb-switch {
+  position: absolute; left: 10px; height: 34px; padding: 0 12px; border-radius: 6px;
+  background: #ffffff14; color: #e6e9ef; font-size: 12px; box-shadow: inset 0 0 0 1px #ffffff1f;
+}
+.tb-switch:hover { background: #ffffff26; }
+.mb-switch { height: 19px; padding: 0 8px; margin-right: 4px; border-radius: 5px; background: #ffffff2e; color: inherit; font-size: 12px; font-weight: 500; }
+.mb-switch:hover { background: #ffffff4d; }
+.mb-switch svg { width: 12px; height: 12px; }
+.wb-switch { color: var(--tn-cyan, #7dcfff); background: transparent; }
+@media (max-width: 760px) {
+  .switch-os span { display: none; }
+  .tb-switch { padding: 0 9px; }
+  .tb-right { display: none; }
+}
