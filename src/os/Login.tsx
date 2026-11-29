@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useGame } from '../core/store'
+import { CyberBg } from './CyberBg'
 import { signInWithEmail, signInWithGitHub, signOut, useAccount } from '../core/cloud'
 
 function initials(name: string) {
@@ -23,13 +24,14 @@ export function Login() {
   const name = profile?.display_name || (profile ? `@${profile.username}` : '')
 
   return (
-    <main className={`login os-${os}`}>
+    <main className={`login cyber os-${os}`}>
+      <CyberBg />
       <div className="login-clock">
         <div className="lc-time">{now.toLocaleTimeString(i18n.language, { hour: '2-digit', minute: '2-digit' })}</div>
         <div className="lc-date">{now.toLocaleDateString(i18n.language, { weekday: 'long', day: 'numeric', month: 'long' })}</div>
       </div>
 
-      <div className="login-box">
+      <div className="login-box" data-label={t('seq.secure')}>
         {status === 'signedIn' ? (
           <>
             {profile?.avatar_url ? (
@@ -44,7 +46,7 @@ export function Login() {
           </>
         ) : (
           <>
-            <div className="avatar" aria-hidden>👤</div>
+            <div className="avatar" aria-hidden><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.5-8 5.5V21h16v-1.5c0-3-3.6-5.5-8-5.5Z" /></svg></div>
             <div className="login-user">{t('login.user')}</div>
             <button className="btn primary" disabled={status === 'loading'} onClick={() => void signInWithGitHub()}>{t('account.github')}</button>
             <div className="login-or"><span>{t('login.or')}</span></div>

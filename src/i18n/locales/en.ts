@@ -4,7 +4,6 @@ export const ui = {
     subtitle: 'A hands-on cybersecurity training game. Work real security tasks on a simulated workstation, guided by the same kind of documentation teams use on the job.',
     chooseOs: 'Choose your workstation',
     language: 'Language',
-    start: 'Power on',
     footer: 'Portfolio project by Thuany Kamers',
     tag: "SOC training simulator",
     status: "Systems online",
@@ -12,6 +11,12 @@ export const ui = {
     boot: "Boot",
     stats: { missions: "Missions", tracks: "Career tracks", languages: "Languages" },
     os: { windows: 'Windows', macos: 'macOS', linux: 'Linux' },
+  },
+  seq: {
+    title: "Booting {{os}} workstation",
+    granted: "Access granted",
+    skip: "Esc to skip",
+    secure: "Secure sign-in",
   },
   login: {
     user: 'Security Analyst',
@@ -46,7 +51,6 @@ export const ui = {
     title: 'Training Hub',
     intro: 'Welcome to Orbitae Logistics. Pick a mission. Each one arrives the way real work does: a ticket, a runbook in the Wiki, and the tools on your desktop.',
     comingSoon: 'Coming soon',
-    start: 'Start mission',
     restart: 'Restart',
     resume: 'Resume',
     abandon: 'Abandon mission',
