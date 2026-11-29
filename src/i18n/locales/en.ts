@@ -38,6 +38,8 @@ export const ui = {
     profile: "Profile",
     notes: 'Notes',
     terminal: 'Terminal',
+    chat: "Chat",
+    forum: "Forum",
     feedback: "Feedback",
   },
   window: { close: 'Close', minimize: 'Minimize', maximize: 'Maximize' },
@@ -190,6 +192,89 @@ export const ui = {
     profile: "View profile",
   },
   terminal: { output: 'Terminal output', input: 'Command line' },
+  community: {
+    "mod": "mod",
+    "modHint": "Game moderator",
+    "edited": "edited",
+    "loading": "Loading…",
+    "loadError": "Could not reach the server. Try again in a moment.",
+    "signInToPost": "Guests can read. Sign in to post.",
+    "signIn": "Sign in",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirmDelete": "Click to delete",
+    "ban": "Ban",
+    "unban": "Unban",
+    "confirmBan": "Click to ban",
+    "confirmUnban": "Click to unban",
+    "save": "Save",
+    "cancel": "Cancel",
+    "editPlaceholder": "Edit your text",
+    "charsLeft_one": "{{count}} character left",
+    "charsLeft_other": "{{count}} characters left",
+    "errors": {
+      "rate_limited": "You are posting too fast. Wait a moment and try again.",
+      "banned": "Your account can no longer post here.",
+      "thread_locked": "This thread is locked, so it takes no new replies.",
+      "not_moderator": "Only moderators can do that.",
+      "failed": "That did not work. Check your connection and try again."
+    }
+  },
+  chat: {
+    "rooms": "Channels",
+    "room": {
+      "general": "general",
+      "help": "help",
+      "offtopic": "off-topic"
+    },
+    "topic": {
+      "general": "Talk with other analysts",
+      "help": "Stuck on a mission? Ask here, and keep spoilers light",
+      "offtopic": "Anything else about security and careers"
+    },
+    "empty": "No messages yet. Say hello.",
+    "placeholder": "Message #{{room}}",
+    "send": "Send"
+  },
+  forum: {
+    "categories": "Categories",
+    "all": "All threads",
+    "allDesc": "Questions, walkthrough tips and feedback from players",
+    "cat": {
+      "general": "General",
+      "help": "Help",
+      "missions": "Missions",
+      "feedback": "Feedback"
+    },
+    "catDesc": {
+      "general": "Security talk, tools and careers",
+      "help": "Questions about the game and how to use it",
+      "missions": "Discuss a mission. Mark spoilers in the title",
+      "feedback": "Ideas and bug reports for the game"
+    },
+    "newThread": "New thread",
+    "newTitle": "Start a thread",
+    "back": "Back",
+    "category": "Category",
+    "titleLabel": "Title",
+    "titlePlaceholder": "Summarise your question in one line",
+    "titleRule": "The title needs {{min}} to {{max}} characters.",
+    "bodyPlaceholder": "Describe what you tried and where you got stuck. Plain text only.",
+    "guidelines": "Be kind, keep answers about the game, and never post real passwords, keys or personal data.",
+    "publish": "Publish",
+    "empty": "No threads here yet. Start the first one.",
+    "gone": "This thread was deleted.",
+    "pinned": "Pinned",
+    "locked": "Locked",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "lock": "Lock",
+    "unlock": "Unlock",
+    "replies_one": "{{count}} reply",
+    "replies_other": "{{count}} replies",
+    "reply": "Reply",
+    "replyPlaceholder": "Write a reply"
+  },
   notes: {
     placeholder: 'Write down IPs, usernames, times and anything you find. Notes are saved in this browser.',
     clear: 'Clear',
