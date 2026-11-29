@@ -24,3 +24,22 @@ describe('translations', () => {
     })
   }
 })
+
+// Every literal key passed to t('...') in the UI must exist in English (catches keys
+// deleted from every locale at once, which the parity test above cannot see).
+const sources = import.meta.glob(['../**/*.tsx', '!../__tests__/**'], { query: '?raw', import: 'default', eager: true }) as Record<string, string>
+
+describe('UI keys used in code', () => {
+  const all = new Set(keys(en.ui))
+  it('all exist in English', () => {
+    const missing: string[] = []
+    for (const [file, src] of Object.entries(sources)) {
+      for (const m of src.matchAll(/\bt\(\s*'([a-zA-Z0-9_.]+)'(\s*,\s*\{[^}]*\bns\b)?/g)) {
+        if (m[2]) continue // mission namespace
+        const k = m[1]
+        if (!all.has(k) && !all.has(`${k}_one`) && !all.has(`${k}_other`) && ![...all].some((x) => x.startsWith(k + '.'))) missing.push(`${file}: ${k}`)
+      }
+    }
+    expect(missing).toEqual([])
+  })
+})
