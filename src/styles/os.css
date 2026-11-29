@@ -58,7 +58,6 @@
   min-width: 300px;
 }
 .window.maximized { left: 0 !important; top: 0; width: 100%; height: calc(100% - 48px); border-radius: 0; }
-.os-linux .window.maximized { top: 32px; left: 72px !important; width: calc(100% - 72px); height: calc(100% - 32px); }
 .win-title {
   display: flex; align-items: center; gap: 8px;
   height: 38px; padding: 0 0 0 12px; flex: none;
@@ -79,16 +78,6 @@
 .os-windows .wc:hover { background: var(--bg-3); }
 .os-windows .wc-close:hover { background: #c42b1c; }
 .os-windows .wc-close:hover::before, .os-windows .wc-close:hover::after { background: #fff; }
-/* Linux (GNOME-like) round buttons on the right */
-.os-linux .win-title { background: #303030; height: 44px; }
-.os-linux .win-name { text-align: center; font-weight: 700; }
-.os-linux .win-controls { gap: 8px; align-items: center; padding-right: 10px; }
-.os-linux .wc { width: 24px; height: 24px; border-radius: 50%; background: #444; }
-.os-linux .wc:hover { background: #555; }
-.os-linux .wc-min::before { width: 8px; height: 2px; background: #eee; }
-.os-linux .wc-max::before { width: 8px; height: 8px; border: 2px solid #eee; }
-.os-linux .wc-close::before, .os-linux .wc-close::after { content: ''; position: absolute; inset: 0; margin: auto; width: 10px; height: 2px; background: #eee; transform: rotate(45deg); }
-.os-linux .wc-close::after { transform: rotate(-45deg); }
 
 /* ---------- Windows taskbar ---------- */
 .win-taskbar {
@@ -131,23 +120,10 @@
 .dock-app { border: 0; background: transparent; padding: 2px; position: relative; transition: transform 0.15s; }
 .dock-app.open::after { content: ''; position: absolute; bottom: -4px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #fff; }
 
-/* ---------- Linux topbar + dock ---------- */
-.linux-topbar { height: 32px; background: #000; font-weight: 600; }
-.mb-center { position: absolute; left: 50%; transform: translateX(-50%); }
-.activities { padding: 2px 10px; border-radius: 12px; background: #ffffff1a; }
-.linux-dock {
-  top: 32px; left: 0; bottom: 0; width: 72px; flex-direction: column; align-items: center; padding: 10px 0;
-  background: #1d1d1dee;
-}
-.linux-dock .dock-app { padding: 6px; border-radius: 10px; }
-.linux-dock .dock-app:hover { background: #ffffff1a; }
-.linux-dock .dock-app.open::after { left: 2px; top: 50%; bottom: auto; margin: -3px 0 0; width: 4px; height: 6px; border-radius: 2px; background: #e95420; }
 
 @media (max-width: 760px) {
   .desktop-icons { flex-direction: row; right: 12px; bottom: auto; }
-  .window.maximized, .os-linux .window.maximized { left: 0 !important; width: 100%; }
-  .os-linux .linux-dock { top: auto; bottom: 0; width: 100%; height: 58px; flex-direction: row; justify-content: center; padding: 4px; }
-  .os-linux .window.maximized { height: calc(100% - 32px - 58px); }
+  .window.maximized { left: 0 !important; width: 100%; }
   .tb-right { display: none; }
   .tb-start, .tb-app { width: 36px; }
 }
