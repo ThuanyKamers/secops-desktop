@@ -7,6 +7,7 @@ import type { OsId } from '../core/types'
 import { LangSelect } from './Desktop'
 import { OS_LIST } from './osList'
 import { ThreatGlobe } from './ThreatGlobe'
+import { CyberBg } from './CyberBg'
 
 // Fictional alert feed for the landing page. IPs are documentation ranges (RFC 5737).
 const FEED = [
@@ -82,11 +83,8 @@ export function Boot() {
   const clock = useUtcClock()
 
   return (
-    <main className="boot">
-      <div className="boot-bg" aria-hidden>
-        <div className="boot-floor" />
-        <div className="boot-noise" />
-      </div>
+    <main className="boot cyber">
+      <CyberBg />
 
       <header className="boot-bar">
         <div className="boot-brand">

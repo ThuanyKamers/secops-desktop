@@ -1,5 +1,5 @@
-/* ---------- boot / landing: SOC console look ---------- */
-.boot {
+/* ---------- shared SOC console look (landing, boot sequence, login) ---------- */
+.cyber {
   --c-bg: #04070c;
   --c-panel: rgba(8, 16, 26, 0.72);
   --c-line: rgba(34, 211, 238, 0.22);
@@ -12,22 +12,29 @@
   --c-fg-2: #7f93ad;
   --f-display: 'Chakra Petch', var(--font);
   --f-mono: 'JetBrains Mono Variable', var(--mono);
+  --tint: var(--c-cyan);
   position: relative;
   height: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
   color: var(--c-fg);
   background: var(--c-bg);
   font-family: var(--font);
-  display: flex;
-  flex-direction: column;
   isolation: isolate;
 }
-.boot .mono { font-family: var(--f-mono); }
+.cyber .mono { font-family: var(--f-mono); }
+.cyber.os-windows { --tint: #38bdf8; }
+.cyber.os-macos { --tint: #e879f9; }
+.cyber.os-linux { --tint: #fb923c; }
+
+.boot {
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
 
 /* background: perspective grid floor, glow, scanlines */
-.boot-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; perspective: 600px; }
-.boot-bg::before {
+.cyber-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; perspective: 600px; }
+.cyber-bg::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -35,7 +42,7 @@
     radial-gradient(900px 500px at 75% 30%, rgba(34, 211, 238, 0.13), transparent 70%),
     radial-gradient(700px 420px at 10% 90%, rgba(61, 255, 170, 0.08), transparent 70%);
 }
-.boot-floor {
+.cyber-floor {
   position: absolute;
   left: -50%;
   right: -50%;
@@ -51,13 +58,13 @@
   animation: floor-run 3.5s linear infinite;
 }
 @keyframes floor-run { to { background-position: 0 56px, 0 0; } }
-.boot-noise {
+.cyber-noise {
   position: absolute;
   inset: 0;
   background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
   mix-blend-mode: overlay;
 }
-.boot-bg::after {
+.cyber-bg::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -297,6 +304,193 @@
   .boot-feed { width: auto; left: 8px; right: 8px; font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .boot-floor, .boot-status b, .boot-tag::after, .hud-label::before, .boot-title::before, .boot-title::after, .boot-feed li { animation: none; }
+  .cyber-floor, .boot-status b, .boot-tag::after, .hud-label::before, .boot-title::before, .boot-title::after, .boot-feed li { animation: none; }
   .os-card { transition: none; transform: none; }
+}
+
+/* ---------- boot sequence (after picking a workstation) ---------- */
+.cyber.bootseq, .cyber.login { background: var(--c-bg); }
+.bootseq { display: grid; place-items: center; overflow: hidden; cursor: pointer; padding: 16px; }
+.bs-wrap {
+  display: grid;
+  grid-template-columns: auto minmax(0, 420px);
+  align-items: center;
+  gap: clamp(24px, 6vw, 80px);
+  transition: transform 0.55s cubic-bezier(0.6, 0, 0.8, 0.2), opacity 0.5s, filter 0.5s;
+}
+.stage-exit .bs-wrap { transform: scale(1.25); opacity: 0; filter: blur(8px); }
+
+/* hologram projector */
+.bs-core { position: relative; width: 300px; height: 300px; perspective: 700px; animation: bs-in 0.6s ease-out both; }
+@keyframes bs-in { from { opacity: 0; transform: translateY(16px); } }
+.bs-platform { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(72deg) translateZ(-90px); }
+.bs-ring {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--tint) 70%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--tint) 45%, transparent), inset 0 0 24px color-mix(in srgb, var(--tint) 30%, transparent);
+}
+.bs-ring.r1 { width: 230px; height: 230px; border-style: dashed; animation: spin 9s linear infinite; }
+.bs-ring.r2 { width: 170px; height: 170px; border-width: 1px; border-color: color-mix(in srgb, var(--tint) 40%, transparent); animation: spin 6s linear infinite reverse; }
+.bs-ring.r3 {
+  width: 120px; height: 120px; border: 0;
+  background: conic-gradient(from 0deg, transparent 0 70%, color-mix(in srgb, var(--tint) 80%, transparent) 100%);
+  -webkit-mask: radial-gradient(circle, transparent 54%, #000 56%);
+  mask: radial-gradient(circle, transparent 54%, #000 56%);
+  animation: spin 1.6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.bs-beam {
+  position: absolute; inset: 0; margin: auto; width: 110px; height: 110px; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--tint) 55%, transparent), transparent 70%);
+}
+.bs-emblem {
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  width: 104px;
+  height: 104px;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  color: var(--tint);
+  filter: drop-shadow(0 0 10px var(--tint)) drop-shadow(0 0 28px color-mix(in srgb, var(--tint) 60%, transparent));
+  animation: holo-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both, holo-float 3s ease-in-out 0.9s infinite, holo-turn 6s linear infinite;
+}
+.bs-emblem svg {
+  width: 100%;
+  height: 100%;
+  -webkit-mask: repeating-linear-gradient(to bottom, #000 0 2px, rgba(0, 0, 0, 0.5) 2px 4px);
+  mask: repeating-linear-gradient(to bottom, #000 0 2px, rgba(0, 0, 0, 0.5) 2px 4px);
+}
+/* light cone from the projector up to the emblem */
+.bs-core::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  width: 150px;
+  height: 44%;
+  translate: -50% 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--tint) 35%, transparent), transparent);
+  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+  opacity: 0.6;
+  pointer-events: none;
+  animation: bs-in 0.9s ease-out both;
+}
+@keyframes holo-rise { from { opacity: 0; transform: translateY(60px) scaleY(0.2); } }
+@keyframes holo-float { 50% { translate: -50% calc(-50% - 8px); } }
+@keyframes holo-turn { 0% { transform: perspective(400px) rotateY(-28deg); } 50% { transform: perspective(400px) rotateY(28deg); } 100% { transform: perspective(400px) rotateY(-28deg); } }
+.bs-progress { position: absolute; left: 50%; top: 36%; width: 170px; height: 170px; translate: -50% -50%; rotate: -90deg; }
+.bs-progress circle { fill: none; stroke-width: 2; }
+.bs-progress .track { stroke: var(--c-line); stroke-dasharray: 1 3; }
+.bs-progress .bar { stroke: var(--tint); stroke-dasharray: 100; stroke-linecap: round; filter: drop-shadow(0 0 4px var(--tint)); }
+
+/* log panel */
+.bs-panel {
+  position: relative;
+  padding: 16px 18px 14px;
+  background: var(--c-panel);
+  border: 1px solid var(--c-line);
+  backdrop-filter: blur(6px);
+  animation: bs-in 0.6s 0.1s ease-out both;
+  --k: linear-gradient(var(--tint), var(--tint));
+  background-image:
+    var(--k), var(--k), var(--k), var(--k);
+  background-size: 14px 2px, 2px 14px, 14px 2px, 2px 14px;
+  background-position: top left, top left, bottom right, bottom right;
+  background-repeat: no-repeat;
+}
+.bs-head { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--c-fg-2); padding-bottom: 10px; border-bottom: 1px solid var(--c-line); }
+.bs-pct { color: var(--tint); font-weight: 700; }
+.bs-log { list-style: none; margin: 10px 0 12px; padding: 0; font-size: 12.5px; line-height: 1.9; min-height: calc(1.9em * 7); color: var(--c-fg); }
+.bs-log li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: line-in 0.25s ease-out; }
+@keyframes line-in { from { opacity: 0; transform: translateX(-6px); } }
+.bs-log .ok { color: var(--c-green); }
+.bs-log .caret { color: var(--tint); animation: blink 0.8s steps(1) infinite; }
+.bs-bar { height: 3px; background: var(--c-line); overflow: hidden; }
+.bs-bar span { display: block; height: 100%; background: var(--tint); box-shadow: 0 0 10px var(--tint); }
+.bs-granted {
+  margin: 12px 0 0;
+  min-height: 1.3em;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--c-green);
+  text-shadow: 0 0 18px var(--c-green);
+}
+.bs-granted.on { animation: granted 0.5s steps(2) 2; }
+@keyframes granted { 50% { opacity: 0.2; } }
+.stage-granted .bs-panel { border-color: color-mix(in srgb, var(--c-green) 60%, transparent); }
+.bs-skip { position: fixed; bottom: 14px; right: 18px; margin: 0; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--c-fg-2); }
+
+@media (max-width: 760px) {
+  .bs-wrap { grid-template-columns: 1fr; justify-items: center; gap: 4px; }
+  .bs-core { width: 240px; height: 240px; }
+  .bs-panel { width: min(420px, 100%); }
+  .bs-log { font-size: 11.5px; }
+}
+
+/* ---------- login, in the same console style ---------- */
+.login.cyber { background: var(--c-bg); font-family: var(--font); color: var(--c-fg); overflow-y: auto; justify-content: center; }
+.login.cyber .login-clock { text-shadow: none; animation: bs-in 0.5s ease-out both; }
+.login.cyber .lc-time { font-family: var(--f-display); font-weight: 700; font-size: clamp(56px, 10vw, 88px); letter-spacing: 2px; color: #f0f9ff; text-shadow: 0 0 28px color-mix(in srgb, var(--tint) 45%, transparent); }
+.login.cyber .lc-date { font-family: var(--f-mono); font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--c-fg-2); }
+.login.cyber .login-box {
+  position: relative;
+  width: min(360px, 100%);
+  padding: 26px 26px 20px;
+  border-radius: 2px;
+  border: 1px solid var(--c-line);
+  backdrop-filter: blur(8px);
+  animation: bs-in 0.5s 0.1s ease-out both;
+  --k: linear-gradient(var(--tint), var(--tint));
+  background:
+    var(--k) top left / 16px 2px no-repeat, var(--k) top left / 2px 16px no-repeat,
+    var(--k) top right / 16px 2px no-repeat, var(--k) top right / 2px 16px no-repeat,
+    var(--k) bottom left / 16px 2px no-repeat, var(--k) bottom left / 2px 16px no-repeat,
+    var(--k) bottom right / 16px 2px no-repeat, var(--k) bottom right / 2px 16px no-repeat,
+    var(--c-panel);
+}
+.login.cyber .login-box::before {
+  content: attr(data-label);
+  position: absolute;
+  top: -9px;
+  left: 18px;
+  padding: 0 8px;
+  background: var(--c-bg);
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--tint);
+}
+.login.cyber .avatar {
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tint) 12%, #050a10);
+  box-shadow: 0 0 0 1px var(--tint), 0 0 0 5px color-mix(in srgb, var(--tint) 15%, transparent), 0 0 26px color-mix(in srgb, var(--tint) 40%, transparent);
+}
+.login.cyber .avatar svg { width: 54%; height: 54%; color: var(--tint); }
+.login.cyber .avatar.initials { background: color-mix(in srgb, var(--tint) 25%, #050a10); font-family: var(--f-display); color: #fff; }
+.login.cyber .login-user { font-family: var(--f-display); font-size: 20px; letter-spacing: 1px; }
+.login.cyber .login-hint { color: var(--c-fg-2); opacity: 1; }
+.login.cyber .login-or { color: var(--c-fg-2); font-family: var(--f-mono); text-transform: uppercase; letter-spacing: 2px; font-size: 10px; opacity: 1; }
+.login.cyber .login-or::before, .login.cyber .login-or::after { background: var(--c-line); }
+.login.cyber .btn { border-radius: 2px; font-family: var(--f-mono); font-size: 12.5px; letter-spacing: 1px; text-transform: uppercase; padding: 10px 14px; }
+.login.cyber .btn.primary { background: var(--tint); border-color: var(--tint); color: #04070c; font-weight: 700; box-shadow: 0 0 20px color-mix(in srgb, var(--tint) 40%, transparent); }
+.login.cyber .btn.primary:hover { filter: brightness(1.12); }
+.login.cyber .btn.ghost-light { border-color: var(--c-line-2); color: var(--c-fg); background: transparent; }
+.login.cyber .btn.ghost-light:hover { border-color: var(--tint); background: color-mix(in srgb, var(--tint) 10%, transparent); }
+.login.cyber .login-box input { border-radius: 2px; background: rgba(4, 7, 12, 0.7); border-color: var(--c-line-2); color: var(--c-fg); font-family: var(--f-mono); font-size: 13px; }
+.login.cyber .login-box input:focus { outline: none; border-color: var(--tint); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tint) 20%, transparent); }
+.login.cyber .link { color: var(--c-fg-2); font-family: var(--f-mono); font-size: 12px; text-decoration: none; border-bottom: 1px dashed var(--c-line-2); opacity: 1; }
+.login.cyber .link:hover { color: var(--tint); }
+.login.cyber .login-error { border-radius: 2px; background: color-mix(in srgb, var(--c-red) 18%, transparent); border: 1px solid var(--c-red); color: #ffd5dc; font-family: var(--f-mono); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bs-ring, .bs-emblem, .bs-log li, .bs-granted.on, .login.cyber .login-clock, .login.cyber .login-box { animation: none; }
 }
