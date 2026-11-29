@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useGame, type WindowState } from '../core/store'
 import { AppIcon } from './AppIcon'
-import { closeFx, genieFx, launchFx, onWindowRequest, zoomFx } from './mac/fx'
+import { closeFx, genieFx, launchFx, onWindowRequest, popoutFx, zoomFx } from './mac/fx'
 
 export function Window({ win, children }: { win: WindowState; children: ReactNode }) {
   const { t } = useTranslation()
@@ -17,6 +17,7 @@ export function Window({ win, children }: { win: WindowState; children: ReactNod
   const small = typeof window !== 'undefined' && window.innerWidth < 760
   const maximized = win.maximized || small
   const mac = os === 'macos'
+  const linux = os === 'linux'
 
   // ---- macOS animations ----
   useLayoutEffect(() => {
@@ -44,19 +45,19 @@ export function Window({ win, children }: { win: WindowState; children: ReactNod
 
   const minimize = () => {
     const el = ref.current
-    const a = mac && el ? genieFx(el, win.app, 'out') : null
+    const a = el ? (mac ? genieFx(el, win.app, 'out') : linux ? popoutFx(el) : null) : null
     if (!a) return toggleMin(win.app)
     anim.current = a
     a.onfinish = () => toggleMin(win.app)
   }
   const close = () => {
     const el = ref.current
-    const a = mac && el ? closeFx(el) : null
+    const a = (mac || linux) && el ? closeFx(el) : null
     if (!a) return closeApp(win.app)
     a.onfinish = () => closeApp(win.app)
   }
   const zoom = () => {
-    if (mac && ref.current) zoomFrom.current = ref.current.getBoundingClientRect()
+    if ((mac || linux) && ref.current) zoomFrom.current = ref.current.getBoundingClientRect()
     toggleMax(win.app)
   }
 
