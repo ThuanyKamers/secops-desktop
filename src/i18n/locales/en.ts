@@ -6,6 +6,11 @@ export const ui = {
     language: 'Language',
     start: 'Power on',
     footer: 'Portfolio project by Thuany Kamers',
+    tag: "SOC training simulator",
+    status: "Systems online",
+    feed: "Live threat map",
+    boot: "Boot",
+    stats: { missions: "Missions", tracks: "Career tracks", languages: "Languages" },
     os: { windows: 'Windows', macos: 'macOS', linux: 'Linux' },
   },
   login: {
