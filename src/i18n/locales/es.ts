@@ -69,7 +69,7 @@ export const ui = {
     cc: { title: "Centro de control", wifi: "Wi-Fi", on: "Activado", off: "Desactivado", focus: "No molestar", display: "Pantalla", sound: "Sonido" },
   },
   linux: { launcher: "Lanzador de apps", search: "Buscar apps…", noMatch: "Ninguna app coincide", noWindows: "Sin ventanas", agent: "Agente de seguridad" },
-  taskbar: { start: 'Inicio', logout: 'Cerrar sesión', language: 'Idioma' },
+  taskbar: { start: 'Inicio', logout: 'Cerrar sesión', language: 'Idioma', switchOs: 'Cambiar sistema' },
   tracks: {
     soc: { name: 'Operaciones de Seguridad (SOC)', desc: 'Clasifica alertas, investiga en el SIEM, contén amenazas e informa.' },
     pentest: { name: 'Pruebas de Penetración', desc: 'Encuentra y explota debilidades antes que los atacantes.' },

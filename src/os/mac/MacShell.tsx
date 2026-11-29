@@ -6,6 +6,7 @@ import { LANGS } from '../../i18n'
 import { AppIcon } from '../AppIcon'
 import { OS_LIST } from '../osList'
 import { requestWindow } from './fx'
+import { SwitchOs } from '../SwitchOs'
 
 const MAC_LOGO = OS_LIST.find((o) => o.id === 'macos')!.logo
 
@@ -207,6 +208,7 @@ function MenuBar({ onAbout, ccOpen, setCcOpen }: { onAbout: () => void; ccOpen: 
         ))}
       </nav>
       <div className="mb-status">
+        <SwitchOs className="mb-switch" />
         <span className="mb-ico batt" title="100%">{Glyph.battery}</span>
         <span className="mb-ico" title={t('mac.cc.wifi')}>{Glyph.wifi}</span>
         <span className="mb-ico" aria-hidden>{Glyph.search}</span>

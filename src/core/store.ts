@@ -68,6 +68,7 @@ interface GameState {
   toggleMin: (app: AppId) => void
   toggleMax: (app: AppId) => void
   moveApp: (app: AppId, x: number, y: number) => void
+  resizeApp: (app: AppId, box: { x: number; y: number; w: number; h: number }) => void
 
   openWiki: (page: string) => void
 
@@ -216,6 +217,8 @@ export const useGame = create<GameState>()(
         })),
       moveApp: (app, x, y) =>
         set((s) => ({ windows: s.windows.map((w) => (w.app === app ? { ...w, x, y } : w)) })),
+      resizeApp: (app, box) =>
+        set((s) => ({ windows: s.windows.map((w) => (w.app === app ? { ...w, ...box } : w)) })),
 
       openWiki: (page) => {
         set({ wikiPage: page })
