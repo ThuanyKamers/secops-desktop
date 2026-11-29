@@ -154,6 +154,8 @@ export function Desktop() {
   const openApp = useGame((s) => s.openApp)
   return (
     <div className={`desktop os-${os}`}>
+      {/* Linux and macOS launch apps from the dock, like the real systems; only Windows has desktop shortcuts */}
+      {os === 'windows' && (
       <div className="desktop-icons">
         {ALL_APPS.map((a) => (
           <button key={a} className="desk-icon" onDoubleClick={() => openApp(a)} onClick={(e) => { if (e.detail === 0 || window.matchMedia('(pointer: coarse)').matches) openApp(a) }}>
@@ -162,6 +164,7 @@ export function Desktop() {
           </button>
         ))}
       </div>
+      )}
       {windows.map((w) => {
         const C = APP_COMPONENTS[w.app]
         return (
