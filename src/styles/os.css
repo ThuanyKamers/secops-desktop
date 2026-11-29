@@ -39,8 +39,6 @@
   display: flex; flex-direction: column; flex-wrap: wrap; gap: 6px;
   align-content: flex-start;
 }
-.os-macos .desktop-icons { top: 40px; left: auto; right: 12px; }
-.os-linux .desktop-icons { top: 44px; left: 84px; }
 .desk-icon {
   width: 86px; padding: 8px 4px; border: 1px solid transparent; border-radius: 6px; background: transparent;
   display: flex; flex-direction: column; align-items: center; gap: 6px; color: #fff; font-size: 12px; text-shadow: 0 1px 3px #000a;
@@ -163,8 +161,6 @@
 
 @media (max-width: 760px) {
   .desktop-icons { flex-direction: row; right: 12px; bottom: auto; }
-  .os-linux .desktop-icons { left: 12px; top: 44px; }
-  .os-macos .desktop-icons { left: 12px; }
   .window.maximized, .os-linux .window.maximized, .os-macos .window.maximized { left: 0 !important; width: 100%; }
   .os-linux .linux-dock { top: auto; bottom: 0; width: 100%; height: 58px; flex-direction: row; justify-content: center; padding: 4px; }
   .os-linux .window.maximized { height: calc(100% - 32px - 58px); }
