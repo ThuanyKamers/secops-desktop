@@ -8,7 +8,7 @@
 
 Available in English, Português, Español, Deutsch and Français.
 
-![Boot screen](docs/screenshots/boot.png)
+![Landing page](docs/screenshots/tour/01-landing.png)
 
 ## Mission 1: Knock knock on the VPN (SOC track)
 
@@ -23,13 +23,13 @@ A burst of failed VPN logins triggers a high-severity alert. As the L1 analyst o
 
 The report is graded with specific feedback on what was missed.
 
-| SIEM (Windows) | SOC Dashboard (macOS, Portuguese) |
+| SOC Dashboard | SIEM |
 |---|---|
-| ![SIEM](docs/screenshots/siem-windows.png) | ![SOC dashboard](docs/screenshots/soc-macos-pt.png) |
+| ![SOC dashboard](docs/screenshots/tour/06-soc-dashboard.png) | ![SIEM](docs/screenshots/tour/07-siem.png) |
 
-| Wiki runbooks (Linux, German) | Shift review |
+| Case report | Shift review |
 |---|---|
-| ![Wiki](docs/screenshots/wiki-linux-de.png) | ![Result](docs/screenshots/result.png) |
+| ![Case report](docs/screenshots/tour/12-report.png) | ![Result](docs/screenshots/tour/13-result.png) |
 
 ## Mission 2: Quotes in the tracking box (SOC track)
 
@@ -40,6 +40,8 @@ The customer tracking portal starts throwing HTTP 500 errors. Its logs are not i
 3. Tell the noise from the attack: the top talkers are a health check and a search crawler, and one customer pasted a stray quote. The SQL injection comes from a single IP running sqlmap.
 4. Work out whether it worked: `UNION SELECT` requests that return HTTP 200 and 50 KB instead of 1.9 KB mean the `customers` table was dumped.
 5. Block the IP on the **Firewall**, escalate the possible data breach and write the report.
+
+![Terminal over SSH](docs/screenshots/tour/15-terminal.png)
 
 ## Skills demonstrated
 
