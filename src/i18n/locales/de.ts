@@ -68,7 +68,7 @@ export const ui = {
     aboutNet: "Netzwerk",
     cc: { title: "Kontrollzentrum", wifi: "WLAN", on: "Ein", off: "Aus", focus: "Nicht stören", display: "Display", sound: "Ton" },
   },
-  linux: { launcher: "App-Starter", search: "Apps suchen …", noMatch: "Keine passende App", noWindows: "Keine Fenster", agent: "Sicherheitsagent" },
+  linux: { launcher: "App-Starter", search: "Apps suchen …", noMatch: "Keine passende App", noWindows: "Keine Fenster" },
   taskbar: { start: 'Start', logout: 'Abmelden', language: 'Sprache', switchOs: 'System wechseln' },
   tracks: {
     soc: { name: 'Security Operations (SOC)', desc: 'Alarme triagieren, im SIEM ermitteln, Bedrohungen eindämmen und berichten.' },
