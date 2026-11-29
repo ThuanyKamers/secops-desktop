@@ -1,7 +1,5 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useGame } from '../core/store'
-import type { OsId } from '../core/types'
 import { LangSelect } from './Desktop'
 import { OS_LIST } from './osList'
 
@@ -10,7 +8,6 @@ export function Boot() {
   const { t } = useTranslation()
   const saved = useGame((s) => s.os)
   const chooseOs = useGame((s) => s.chooseOs)
-  const [os, setOs] = useState<OsId>(saved ?? 'windows')
   return (
     <main className="boot">
       <div className="boot-card">
@@ -24,9 +21,9 @@ export function Boot() {
           <LangSelect />
         </label>
         <h2>{t('boot.chooseOs')}</h2>
-        <div className="os-grid" role="radiogroup" aria-label={t('boot.chooseOs')}>
+        <div className="os-grid" role="group" aria-label={t('boot.chooseOs')}>
           {OS_LIST.map((o) => (
-            <button key={o.id} role="radio" aria-checked={os === o.id} className={`os-card os-card-${o.id} ${os === o.id ? 'selected' : ''}`} onClick={() => setOs(o.id)}>
+            <button key={o.id} className={`os-card os-card-${o.id} ${saved === o.id ? 'selected' : ''}`} onClick={() => chooseOs(o.id)} autoFocus={saved === o.id}>
               <div className="laptop">
                 <div className="laptop-screen"><svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" fillRule="evenodd" d={o.logo} /></svg></div>
                 <div className="laptop-base" />
@@ -35,7 +32,6 @@ export function Boot() {
             </button>
           ))}
         </div>
-        <button className="btn primary big" onClick={() => chooseOs(os)}>{t('boot.start')}</button>
         <footer className="boot-foot">
           <a href="https://github.com/ThuanyKamers" target="_blank" rel="noreferrer">{t('boot.footer')}</a>
         </footer>
