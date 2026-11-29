@@ -8,6 +8,7 @@ import './styles/base.css'
 import './styles/boot.css'
 import './styles/os.css'
 import './styles/apps.css'
+import './styles/macos.css'
 import App from './App.tsx'
 import { startCloud } from './core/cloud'
 
