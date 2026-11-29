@@ -99,4 +99,55 @@ do $$ begin
 end $$;
 reset role;
 
+-- ---- project ratings ----
+-- The owner is found by GitHub id; re-run the seed now that the account exists.
+insert into auth.identities (user_id, provider, provider_id) values ('11111111-1111-1111-1111-111111111111', 'github', '129984556');
+insert into public.owners (user_id)
+  select user_id from auth.identities where provider = 'github' and provider_id = '129984556' on conflict do nothing;
+
+set role authenticated;
+set request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';
+insert into public.ratings (stars, comment, lang, os) values (4, '  great game  ', 'pt', 'linux');
+select pg_temp.expect_error($q$insert into public.ratings (stars) values (5)$q$, 'a second rating from the same player');
+select pg_temp.expect_error($q$update public.ratings set stars = 5$q$, 'changing a rating within 30 seconds');
+select pg_temp.expect_error($q$insert into public.ratings (user_id, stars) values ('11111111-1111-1111-1111-111111111111', 1)$q$, 'rating in another player''s name');
+select pg_temp.expect_error($q$select * from public.owners$q$, 'reading the owners table');
+select pg_temp.expect_error($q$insert into public.owners values ('22222222-2222-2222-2222-222222222222')$q$, 'making yourself the owner');
+do $$ begin
+  assert (select comment from public.ratings) = 'great game', 'comments are trimmed';
+  assert not public.is_owner(), 'players are not the owner';
+end $$;
+reset role;
+-- simulate time passing, then an edit is allowed again
+alter table public.ratings disable trigger ratings_check;
+update public.ratings set updated_at = now() - interval '1 minute';
+alter table public.ratings enable trigger ratings_check;
+set role authenticated;
+set request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';
+insert into public.ratings (stars, comment) values (5, '') on conflict (user_id) do update set stars = excluded.stars, comment = excluded.comment;
+do $$ begin
+  assert (select stars from public.ratings) = 5, 'players can change their rating';
+  assert (select comment from public.ratings) is null, 'a blank comment is stored as null';
+end $$;
+select pg_temp.expect_error($q$insert into public.ratings (stars, comment) values (0, null)$q$, 'zero stars');
+
+-- the owner sees every rating; other players see only theirs
+set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';
+select pg_temp.expect_error($q$insert into public.ratings (stars, comment) values (3, repeat('x', 501))$q$, 'a comment over 500 characters');
+insert into public.ratings (stars, comment) values (3, null);
+do $$ begin
+  assert public.is_owner(), 'the GitHub account 129984556 is the owner';
+  assert (select count(*) from public.ratings) = 2, 'the owner reads all ratings';
+end $$;
+set request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';
+do $$ begin
+  assert (select count(*) from public.ratings) = 1, 'players read only their own rating';
+end $$;
+reset role;
+set role anon;
+reset request.jwt.claim.sub;
+select pg_temp.expect_error($q$select * from public.ratings$q$, 'guests reading ratings');
+select pg_temp.expect_error($q$insert into public.ratings (stars) values (5)$q$, 'guests rating');
+reset role;
+
 \echo 'All database security tests passed.'

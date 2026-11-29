@@ -256,3 +256,75 @@ export async function removeAvatar(): Promise<boolean> {
     return false
   }
 }
+
+// ---------------------------------------------------------------------------
+// Project ratings (Feedback app). Row level security lets each player read only
+// their own rating; the project owner (public.owners) reads all of them.
+// ---------------------------------------------------------------------------
+export const RATING_COMMENT_MAX = 500
+
+export interface MyRating {
+  stars: number
+  comment: string | null
+  updated_at: string
+}
+
+export interface ReceivedRating extends MyRating {
+  user_id: string
+  lang: string
+  os: string | null
+  created_at: string
+  profiles: { username: string; display_name: string | null; avatar_url: string | null } | null
+}
+
+export async function fetchMyRating(): Promise<MyRating | null> {
+  const { userId } = useAccount.getState()
+  if (!userId) return null
+  const sb = await client()
+  const { data, error } = await sb.from('ratings').select('stars, comment, updated_at').eq('user_id', userId).maybeSingle()
+  if (error) throw error
+  return data
+}
+
+/** Creates or replaces the player's rating. Throws 'rating_too_soon' when edited within 30 s. */
+export async function saveRating(stars: number, comment: string): Promise<MyRating> {
+  const g = useGame.getState()
+  const sb = await client()
+  const { data, error } = await sb
+    .from('ratings')
+    .upsert({ stars, comment: comment.trim().slice(0, RATING_COMMENT_MAX) || null, lang: g.lang, os: g.os }, { onConflict: 'user_id' })
+    .select('stars, comment, updated_at')
+    .single()
+  if (error) throw new Error(error.message.includes('rating_too_soon') ? 'rating_too_soon' : error.message)
+  return data
+}
+
+export async function deleteMyRating() {
+  const { userId } = useAccount.getState()
+  if (!userId) return
+  const sb = await client()
+  const { error } = await sb.from('ratings').delete().eq('user_id', userId)
+  if (error) throw error
+}
+
+export async function isProjectOwner(): Promise<boolean> {
+  if (!useAccount.getState().userId) return false
+  try {
+    const sb = await client()
+    const { data, error } = await sb.rpc('is_owner')
+    return !error && data === true
+  } catch {
+    return false
+  }
+}
+
+export async function fetchAllRatings(): Promise<ReceivedRating[]> {
+  const sb = await client()
+  const { data, error } = await sb
+    .from('ratings')
+    .select('user_id, stars, comment, lang, os, created_at, updated_at, profiles(username, display_name, avatar_url)')
+    .order('updated_at', { ascending: false })
+    .limit(500)
+  if (error) throw error
+  return (data ?? []) as unknown as ReceivedRating[]
+}

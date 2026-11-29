@@ -96,6 +96,7 @@ const DEFAULT_SIZE: Partial<Record<AppId, { w: number; h: number }>> = {
   notes: { w: 460, h: 440 },
   terminal: { w: 860, h: 520 },
   profile: { w: 640, h: 560 },
+  feedback: { w: 560, h: 600 },
 }
 
 function fitWindow(app: AppId, index: number) {
