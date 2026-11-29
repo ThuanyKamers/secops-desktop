@@ -241,6 +241,24 @@ const ICONS: Record<AppId, Draw> = {
       <path d="m32 31 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2-4.5-4.4 6.2-.9z" fill="#fff7d6" stroke="#a16207" strokeWidth="0.8" />
     </>
   ),
+  // Feedback: a gold star on a deep violet tile, with a small speech bubble
+  feedback: (id, url) => (
+    <>
+      <defs>
+        {lin(id('bg'), [[0, '#7c3aed'], [1, '#1e1b4b']])}
+        {lin(id('star'), [[0, '#fde68a'], [0.55, '#fbbf24'], [1, '#d97706']], 1, 1)}
+        {lin(id('bub'), [[0, '#ffffff'], [1, '#dbeafe']])}
+      </defs>
+      <rect width="64" height="64" fill={url('bg')} />
+      <circle cx="50" cy="12" r="1.2" fill="#fff" opacity="0.7" />
+      <circle cx="12" cy="18" r="0.9" fill="#fff" opacity="0.5" />
+      <path d="m29 12 5.3 10.8 11.9 1.7-8.6 8.4 2 11.8L29 39.1l-10.6 5.6 2-11.8-8.6-8.4 11.9-1.7z" fill="#000" opacity="0.28" transform="translate(1.5 2.5)" />
+      <path d="m29 12 5.3 10.8 11.9 1.7-8.6 8.4 2 11.8L29 39.1l-10.6 5.6 2-11.8-8.6-8.4 11.9-1.7z" fill={url('star')} stroke="#b45309" strokeWidth="1" strokeLinejoin="round" />
+      <path d="m29 16.5 3.9 7.9" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
+      <path d="M38 40h17a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-9l-5 4v-4h-3a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4z" fill={url('bub')} />
+      <g fill="#7c3aed"><circle cx="41.5" cy="48" r="1.6" /><circle cx="46.5" cy="48" r="1.6" /><circle cx="51.5" cy="48" r="1.6" /></g>
+    </>
+  ),
 }
 
 export function AppIcon({ app, size = 40 }: { app: AppId; size?: number }) {
