@@ -38,6 +38,8 @@ export const ui = {
     profile: "Profil",
     notes: 'Bloc-notes',
     terminal: 'Terminal',
+    chat: "Chat",
+    forum: "Forum",
     feedback: "Avis",
   },
   window: { close: 'Fermer', minimize: 'Réduire', maximize: 'Agrandir' },
@@ -190,6 +192,89 @@ export const ui = {
     profile: "Voir le profil",
   },
   terminal: { output: 'Sortie du terminal', input: 'Ligne de commande' },
+  community: {
+    "mod": "modo",
+    "modHint": "Modératrice du jeu",
+    "edited": "modifié",
+    "loading": "Chargement…",
+    "loadError": "Impossible de joindre le serveur. Réessayez dans un instant.",
+    "signInToPost": "Les invités peuvent lire. Connectez-vous pour publier.",
+    "signIn": "Se connecter",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "confirmDelete": "Cliquez pour supprimer",
+    "ban": "Bannir",
+    "unban": "Débannir",
+    "confirmBan": "Cliquez pour bannir",
+    "confirmUnban": "Cliquez pour débannir",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "editPlaceholder": "Modifiez votre texte",
+    "charsLeft_one": "{{count}} caractère restant",
+    "charsLeft_other": "{{count}} caractères restants",
+    "errors": {
+      "rate_limited": "Vous publiez trop vite. Patientez un instant et réessayez.",
+      "banned": "Votre compte ne peut plus publier ici.",
+      "thread_locked": "Ce sujet est verrouillé et n’accepte plus de réponses.",
+      "not_moderator": "Seule la modération peut faire cela.",
+      "failed": "Cela n’a pas marché. Vérifiez votre connexion et réessayez."
+    }
+  },
+  chat: {
+    "rooms": "Salons",
+    "room": {
+      "general": "général",
+      "help": "aide",
+      "offtopic": "hors-sujet"
+    },
+    "topic": {
+      "general": "Discutez avec d’autres analystes",
+      "help": "Bloqué sur une mission ? Demandez ici, sans tout dévoiler",
+      "offtopic": "Tout le reste sur la sécurité et les carrières"
+    },
+    "empty": "Pas encore de message. Dites bonjour.",
+    "placeholder": "Message dans #{{room}}",
+    "send": "Envoyer"
+  },
+  forum: {
+    "categories": "Catégories",
+    "all": "Tous les sujets",
+    "allDesc": "Questions, astuces et retours des joueurs",
+    "cat": {
+      "general": "Général",
+      "help": "Aide",
+      "missions": "Missions",
+      "feedback": "Retours"
+    },
+    "catDesc": {
+      "general": "Sécurité, outils et carrières",
+      "help": "Questions sur le jeu et son utilisation",
+      "missions": "Parlez d’une mission. Signalez les spoilers dans le titre",
+      "feedback": "Idées et bugs du jeu"
+    },
+    "newThread": "Nouveau sujet",
+    "newTitle": "Créer un sujet",
+    "back": "Retour",
+    "category": "Catégorie",
+    "titleLabel": "Titre",
+    "titlePlaceholder": "Résumez votre question en une ligne",
+    "titleRule": "Le titre doit faire de {{min}} à {{max}} caractères.",
+    "bodyPlaceholder": "Expliquez ce que vous avez essayé et où vous bloquez. Texte seul.",
+    "guidelines": "Soyez bienveillant, restez sur le jeu et ne publiez jamais de vrais mots de passe, clés ou données personnelles.",
+    "publish": "Publier",
+    "empty": "Aucun sujet ici pour l’instant. Créez le premier.",
+    "gone": "Ce sujet a été supprimé.",
+    "pinned": "Épinglé",
+    "locked": "Verrouillé",
+    "pin": "Épingler",
+    "unpin": "Désépingler",
+    "lock": "Verrouiller",
+    "unlock": "Déverrouiller",
+    "replies_one": "{{count}} réponse",
+    "replies_other": "{{count}} réponses",
+    "reply": "Répondre",
+    "replyPlaceholder": "Écrire une réponse"
+  },
   notes: {
     placeholder: 'Notez les IP, identifiants, heures et tout ce que vous trouvez. Les notes sont enregistrées dans ce navigateur.',
     clear: 'Effacer',

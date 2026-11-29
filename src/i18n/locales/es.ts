@@ -38,6 +38,8 @@ export const ui = {
     profile: "Perfil",
     notes: 'Bloc de notas',
     terminal: 'Terminal',
+    chat: "Chat",
+    forum: "Foro",
     feedback: "Valoración",
   },
   window: { close: 'Cerrar', minimize: 'Minimizar', maximize: 'Maximizar' },
@@ -190,6 +192,89 @@ export const ui = {
     profile: "Ver perfil",
   },
   terminal: { output: 'Salida del terminal', input: 'Línea de comandos' },
+  community: {
+    "mod": "mod",
+    "modHint": "Moderadora del juego",
+    "edited": "editado",
+    "loading": "Cargando…",
+    "loadError": "No se pudo contactar con el servidor. Inténtalo de nuevo en un momento.",
+    "signInToPost": "Los invitados pueden leer. Inicia sesión para publicar.",
+    "signIn": "Iniciar sesión",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "confirmDelete": "Clic para eliminar",
+    "ban": "Bloquear",
+    "unban": "Desbloquear",
+    "confirmBan": "Clic para bloquear",
+    "confirmUnban": "Clic para desbloquear",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "editPlaceholder": "Edita tu texto",
+    "charsLeft_one": "Queda {{count}} carácter",
+    "charsLeft_other": "Quedan {{count}} caracteres",
+    "errors": {
+      "rate_limited": "Estás publicando demasiado rápido. Espera un momento e inténtalo de nuevo.",
+      "banned": "Tu cuenta ya no puede publicar aquí.",
+      "thread_locked": "Este hilo está cerrado y no admite respuestas nuevas.",
+      "not_moderator": "Solo la moderación puede hacer eso.",
+      "failed": "No funcionó. Revisa tu conexión e inténtalo de nuevo."
+    }
+  },
+  chat: {
+    "rooms": "Canales",
+    "room": {
+      "general": "general",
+      "help": "ayuda",
+      "offtopic": "off-topic"
+    },
+    "topic": {
+      "general": "Habla con otros analistas",
+      "help": "¿Atascado en una misión? Pregunta aquí, sin destripar la solución",
+      "offtopic": "Otros temas de seguridad y carrera"
+    },
+    "empty": "Aún no hay mensajes. Saluda.",
+    "placeholder": "Mensaje en #{{room}}",
+    "send": "Enviar"
+  },
+  forum: {
+    "categories": "Categorías",
+    "all": "Todos los hilos",
+    "allDesc": "Preguntas, consejos y sugerencias de los jugadores",
+    "cat": {
+      "general": "General",
+      "help": "Ayuda",
+      "missions": "Misiones",
+      "feedback": "Sugerencias"
+    },
+    "catDesc": {
+      "general": "Seguridad, herramientas y carrera",
+      "help": "Preguntas sobre el juego y cómo usarlo",
+      "missions": "Habla de una misión. Avisa en el título si hay spoilers",
+      "feedback": "Ideas y errores del juego"
+    },
+    "newThread": "Nuevo hilo",
+    "newTitle": "Crear un hilo",
+    "back": "Volver",
+    "category": "Categoría",
+    "titleLabel": "Título",
+    "titlePlaceholder": "Resume tu pregunta en una línea",
+    "titleRule": "El título necesita de {{min}} a {{max}} caracteres.",
+    "bodyPlaceholder": "Cuenta qué probaste y dónde te atascaste. Solo texto.",
+    "guidelines": "Sé amable, habla del juego y nunca publiques contraseñas, claves ni datos personales reales.",
+    "publish": "Publicar",
+    "empty": "Aún no hay hilos aquí. Crea el primero.",
+    "gone": "Este hilo fue eliminado.",
+    "pinned": "Fijado",
+    "locked": "Cerrado",
+    "pin": "Fijar",
+    "unpin": "Desfijar",
+    "lock": "Cerrar",
+    "unlock": "Reabrir",
+    "replies_one": "{{count}} respuesta",
+    "replies_other": "{{count}} respuestas",
+    "reply": "Responder",
+    "replyPlaceholder": "Escribe una respuesta"
+  },
   notes: {
     placeholder: 'Apunta IPs, usuarios, horas y todo lo que encuentres. Las notas se guardan en este navegador.',
     clear: 'Borrar',

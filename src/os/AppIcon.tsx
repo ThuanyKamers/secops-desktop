@@ -224,6 +224,46 @@ const ICONS: Record<AppId, Draw> = {
       <path d="M15 47h22" stroke="#334155" strokeWidth="1.6" strokeLinecap="round" />
     </>
   ),
+  // Chat: two overlapping speech bubbles, the front one with typing dots
+  chat: (id, url) => (
+    <>
+      <defs>
+        {lin(id('bg'), [[0, '#2dd4bf'], [1, '#0f766e']])}
+        {lin(id('back'), [[0, '#ccfbf1'], [1, '#99f6e4']])}
+        {lin(id('front'), [[0, '#ffffff'], [1, '#e2e8f0']])}
+      </defs>
+      <rect width="64" height="64" fill={url('bg')} />
+      <path d="M10 14h30a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H22l-7 6v-6h-5a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5z" fill={url('back')} opacity="0.85" />
+      <path d="M26 26h28a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5h-4v6l-7-6H26a5 5 0 0 1-5-5V31a5 5 0 0 1 5-5z" fill="#042f2e" opacity="0.3" transform="translate(0 2)" />
+      <path d="M26 26h28a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5h-4v6l-7-6H26a5 5 0 0 1-5-5V31a5 5 0 0 1 5-5z" fill={url('front')} />
+      <circle cx="31" cy="38" r="2.6" fill="#0d9488" />
+      <circle cx="40" cy="38" r="2.6" fill="#0d9488" />
+      <circle cx="49" cy="38" r="2.6" fill="#0d9488" />
+    </>
+  ),
+  // Forum: a board of threads, the second one with an indented reply
+  forum: (id, url) => (
+    <>
+      <defs>
+        {lin(id('bg'), [[0, '#a78bfa'], [1, '#5b21b6']])}
+        {lin(id('card'), [[0, '#ffffff'], [1, '#ede9fe']])}
+        {lin(id('dot'), [[0, '#fbbf24'], [1, '#f97316']], 1, 1)}
+      </defs>
+      <rect width="64" height="64" fill={url('bg')} />
+      <rect x="8" y="9" width="48" height="48" rx="6" fill="#2e1065" opacity="0.35" transform="translate(0 2)" />
+      <rect x="8" y="9" width="48" height="48" rx="6" fill={url('card')} />
+      <circle cx="16" cy="19" r="4" fill={url('dot')} />
+      <rect x="23" y="16" width="26" height="3" rx="1.5" fill="#4c1d95" />
+      <rect x="23" y="21" width="17" height="2.4" rx="1.2" fill="#c4b5fd" />
+      <path d="M8 29h48" stroke="#ddd6fe" strokeWidth="1.2" />
+      <circle cx="16" cy="36" r="4" fill="#38bdf8" />
+      <rect x="23" y="33" width="22" height="3" rx="1.5" fill="#4c1d95" />
+      <rect x="23" y="38" width="14" height="2.4" rx="1.2" fill="#c4b5fd" />
+      <path d="M16 41v7h7" fill="none" stroke="#a78bfa" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="27" cy="48" r="3" fill="#34d399" />
+      <rect x="33" y="46.5" width="15" height="2.6" rx="1.3" fill="#7c3aed" opacity="0.7" />
+    </>
+  ),
   // Profile: medal with a star on a ribbon
   profile: (id, url) => (
     <>
