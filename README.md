@@ -31,9 +31,19 @@ The report is graded with specific feedback on what was missed.
 |---|---|
 | ![Wiki](docs/screenshots/wiki-linux-de.png) | ![Result](docs/screenshots/result.png) |
 
+## Mission 2: Quotes in the tracking box (SOC track)
+
+The customer tracking portal starts throwing HTTP 500 errors. Its logs are not in the SIEM yet, so the analyst works the case on the server itself:
+
+1. Connect to the web server over **SSH** from the **Terminal** (PowerShell on Windows, zsh on macOS, bash on Arch).
+2. Read the nginx `access.log` with real command-line tools: `grep`, `awk`, `sort`, `uniq -c`, `wc`, `cut`, pipes and Tab completion.
+3. Tell the noise from the attack: the top talkers are a health check and a search crawler, and one customer pasted a stray quote. The SQL injection comes from a single IP running sqlmap.
+4. Work out whether it worked: `UNION SELECT` requests that return HTTP 200 and 50 KB instead of 1.9 KB mean the `customers` table was dumped.
+5. Block the IP on the **Firewall**, escalate the possible data breach and write the report.
+
 ## Skills demonstrated
 
-Alert triage and prioritisation · SIEM investigation and log correlation · IP reputation / threat intelligence · containment (firewall block, account lock) · escalation matrix · incident reporting with the 5 Ws and IOCs.
+Alert triage and prioritisation · SIEM investigation and log correlation · Linux command line over SSH (grep, awk, sort, uniq) · web server log analysis and SQL injection detection · IP reputation / threat intelligence · containment (firewall block, account lock) · escalation matrix · incident reporting with the 5 Ws and IOCs.
 
 These are based on my hands-on study notes: [TryHackMe-Studies](https://github.com/ThuanyKamers/TryHackMe-Studies). All scenarios, company names, people, IPs and domains here are fictional (IPs come from the RFC 5737 documentation ranges).
 
@@ -41,7 +51,7 @@ These are based on my hands-on study notes: [TryHackMe-Studies](https://github.c
 
 The game is organised in **tracks** so it can grow beyond the SOC:
 
-- **SOC:** phishing (true and false positives), alert queue prioritisation, data exfiltration and escalation chain, web server log investigation in a Linux terminal, CVE research.
+- **SOC:** phishing (true and false positives), alert queue prioritisation, data exfiltration and escalation chain, suspicious process and persistence on a server (ps, ss, crontab), file hashes checked in threat intel, CVE research.
 - **Penetration testing**, **digital forensics**, **cloud security**, **GRC**: coming later.
 
 ## Secure development
@@ -60,6 +70,7 @@ The project follows a small secure SDLC, so the code is held to the same standar
 - **Stack:** React + TypeScript + Vite, Zustand for state (progress saved in the browser), i18next for translations. Static site deployed to GitHub Pages by GitHub Actions.
 - **Missions are data.** Each mission lives in `src/content/missions/<id>/` and declares its alerts, logs, threat intel records, Wiki pages, report fields and grading rules. The desktop and apps are generic and render whatever the active mission provides.
 - **SIEM engine:** a small in-memory query language (`field=value`, `AND`/`OR`/`NOT`, wildcards, numeric comparisons, free text, time range) in `src/engine/query.ts`.
+- **Terminal:** a small read-only shell in `src/engine/shell.ts` over each mission's fake server: files with Unix permissions, pipes, `&&`, redirection into `~`, globs, Tab completion, and about 30 commands (`grep`, `awk`, `sort`, `uniq`, `cut`, `ps`, `ss`, `last`, `sha256sum`...).
 - **Progression:** XP, levels and badges are computed from mission attempts in `src/core/progress.ts`; only the best attempt per mission gives XP, so replays can't farm points. Signed-in players sync attempts to Supabase and appear in the global ranking.
 - **Tests:** Vitest covers the query engine, the mission's logs and grading, and checks that every language has the same translation keys.
 
@@ -74,7 +85,8 @@ npm run build    # production build in dist/
 
 1. Create `src/content/missions/<track>-<nn>-<name>/` with `mission.ts` and `locales/{en,pt,es,de,fr}.ts`.
 2. Register it in `src/content/index.ts` and its namespace in `src/i18n/index.ts`.
-3. Add a test for its grading.
+3. Add it to the database catalogue with a new migration in `supabase/migrations/` (id, track, difficulty, max score, XP).
+4. Add a test for its grading.
 
 ---
 

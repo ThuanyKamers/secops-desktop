@@ -37,6 +37,7 @@ export const ui = {
     directory: 'Verzeichnis',
     profile: "Profil",
     notes: 'Notizen',
+    terminal: 'Terminal',
   },
   window: { close: 'Schließen', minimize: 'Minimieren', maximize: 'Maximieren' },
   mac: {
@@ -187,6 +188,7 @@ export const ui = {
     newBadges: "Neue Abzeichen freigeschaltet",
     profile: "Profil ansehen",
   },
+  terminal: { output: 'Terminalausgabe', input: 'Befehlszeile' },
   notes: {
     placeholder: 'Notiere IPs, Benutzernamen, Zeiten und alles, was du findest. Notizen werden in diesem Browser gespeichert.',
     clear: 'Leeren',
@@ -456,5 +458,68 @@ Beantworte die fünf W:
 Liste auch die **Indicators of Compromise (IOCs)** auf: IPs, Domains, Hashes, Konten, sowie die **bereits ergriffenen Maßnahmen** (gesperrt, Konto deaktiviert …).
 
 Schreibe so, dass jemand, der den Alarm nicht gesehen hat, ihn in einer Minute versteht.`,
+  },
+  terminal: {
+    title: 'Terminal-Spickzettel',
+    body: `# Terminal-Spickzettel
+
+Server, die nicht im SIEM sind, untersuchst du per **SSH** mit normalen Linux-Befehlen. Diese brauchst du am häufigsten.
+
+## Verbinden und navigieren
+| Befehl | Was er tut |
+|---|---|
+| \`ssh analyst@web-01.orbitae.example\` | öffnet eine Sitzung auf einem Server |
+| \`pwd\` | wo bin ich? |
+| \`ls -lh\` | listet Dateien mit Größe, Besitzer und Datum |
+| \`cd /var/log/nginx\` | wechselt in einen Ordner (\`cd ..\` nach oben, \`cd ~\` nach Hause) |
+| \`exit\` | beendet die Sitzung |
+
+## Dateien lesen
+| Befehl | Was er tut |
+|---|---|
+| \`cat datei\` | zeigt die ganze Datei |
+| \`head -n 20 datei\` | erste 20 Zeilen |
+| \`tail -n 20 datei\` | letzte 20 Zeilen |
+| \`wc -l datei\` | zählt Zeilen |
+
+## Suchen
+| Befehl | Was er tut |
+|---|---|
+| \`grep 203.0.113.9 datei\` | Zeilen, die den Text enthalten |
+| \`grep -i union datei\` | Groß- und Kleinschreibung ignorieren |
+| \`grep -c muster datei\` | nur passende Zeilen zählen |
+| \`grep -v healthz datei\` | Zeilen, die **nicht** passen |
+
+\`grep -E 'UNION|SLEEP' datei\` findet eines der beiden Muster.
+
+## Mit Pipes kombinieren
+Die Pipe \`|\` gibt die Ausgabe eines Befehls an den nächsten weiter. Das ist die klassische "Top Talker"-Zeile: erstes Feld (die IP) nehmen, sortieren, Wiederholungen zählen, nach Anzahl sortieren:
+
+\`\`\`
+awk '{print $1}' access.log | sort | uniq -c | sort -rn | head
+\`\`\`
+
+- \`awk '{print $1, $9}'\` gibt die Felder 1 und 9 aus (getrennt durch Leerzeichen).
+- \`awk -F'"' '{print $6}'\` trennt an Anführungszeichen: in einem Web-Log ist Feld 6 der User-Agent.
+- \`awk '$9 == 500'\` behält nur Zeilen, deren 9. Feld 500 ist.
+- \`cut -d' ' -f1\` ist ein anderer Weg zum ersten Feld.
+- \`sort -u\` entfernt Duplikate, \`uniq -c\` zählt sie (nach \`sort\`).
+
+## Systemzustand
+| Befehl | Was er tut |
+|---|---|
+| \`ps aux\` | laufende Prozesse |
+| \`ss -tunap\` | Netzwerkverbindungen und offene Ports |
+| \`last\` | wer sich wann und von wo angemeldet hat |
+| \`crontab -l\` | geplante Jobs des aktuellen Benutzers |
+| \`sha256sum datei\` | Hash einer Datei, zum Prüfen in Threat Intel |
+
+## Tastatur
+- **Tab** vervollständigt Befehle und Dateinamen.
+- **Pfeil hoch / runter** blättert durch frühere Befehle.
+- **Strg+L** leert den Bildschirm, **Strg+C** bricht die Zeile ab.
+- \`help\` listet alle Befehle, die dieses Terminal kennt.
+
+> Auf Produktionsservern hast du nur Lesezugriff. Schauen, zählen, Beweise in den Bericht kopieren: niemals etwas ändern.`,
   },
 }

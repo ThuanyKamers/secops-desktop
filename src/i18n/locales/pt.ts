@@ -37,6 +37,7 @@ export const ui = {
     directory: 'Diretório',
     profile: "Perfil",
     notes: 'Bloco de notas',
+    terminal: 'Terminal',
   },
   window: { close: 'Fechar', minimize: 'Minimizar', maximize: 'Maximizar' },
   mac: {
@@ -187,6 +188,7 @@ export const ui = {
     newBadges: "Novos badges desbloqueados",
     profile: "Ver perfil",
   },
+  terminal: { output: 'Saída do terminal', input: 'Linha de comando' },
   notes: {
     placeholder: 'Anote IPs, usuários, horários e tudo o que encontrar. As notas ficam salvas neste navegador.',
     clear: 'Limpar',
@@ -456,5 +458,68 @@ Responda os cinco Ws:
 Liste também os **indicadores de comprometimento (IOCs)**: IPs, domínios, hashes, contas, e as **ações já tomadas** (bloqueado, conta travada...).
 
 Escreva de forma que alguém que não viu o alerta entenda em um minuto.`,
+  },
+  terminal: {
+    title: 'Guia rápido do terminal',
+    body: `# Guia rápido do terminal
+
+Servidores que não estão no SIEM são investigados por **SSH**, com comandos Linux comuns. Estes são os que você mais vai usar.
+
+## Conectar e navegar
+| Comando | O que faz |
+|---|---|
+| \`ssh analyst@web-01.orbitae.example\` | abre uma sessão no servidor |
+| \`pwd\` | onde estou? |
+| \`ls -lh\` | lista arquivos com tamanho, dono e data |
+| \`cd /var/log/nginx\` | entra numa pasta (\`cd ..\` sobe, \`cd ~\` volta para a home) |
+| \`exit\` | fecha a sessão |
+
+## Ler arquivos
+| Comando | O que faz |
+|---|---|
+| \`cat arquivo\` | mostra o arquivo inteiro |
+| \`head -n 20 arquivo\` | primeiras 20 linhas |
+| \`tail -n 20 arquivo\` | últimas 20 linhas |
+| \`wc -l arquivo\` | conta as linhas |
+
+## Buscar
+| Comando | O que faz |
+|---|---|
+| \`grep 203.0.113.9 arquivo\` | linhas que contêm o texto |
+| \`grep -i union arquivo\` | ignora maiúsculas e minúsculas |
+| \`grep -c padrão arquivo\` | só conta as linhas que batem |
+| \`grep -v healthz arquivo\` | linhas que **não** batem |
+
+\`grep -E 'UNION|SLEEP' arquivo\` encontra qualquer um dos dois padrões.
+
+## Combinar com pipes
+O pipe \`|\` manda a saída de um comando para o próximo. Esta é a linha clássica dos "top talkers": pega o primeiro campo (o IP), ordena, conta as repetições e ordena pela contagem:
+
+\`\`\`
+awk '{print $1}' access.log | sort | uniq -c | sort -rn | head
+\`\`\`
+
+- \`awk '{print $1, $9}'\` mostra os campos 1 e 9 (os campos são separados por espaços).
+- \`awk -F'"' '{print $6}'\` separa por aspas: num log web, o campo 6 é o User-Agent.
+- \`awk '$9 == 500'\` mantém só as linhas cujo 9º campo é 500.
+- \`cut -d' ' -f1\` é outro jeito de pegar o primeiro campo.
+- \`sort -u\` remove repetidos, \`uniq -c\` conta os repetidos (depois do \`sort\`).
+
+## Estado do sistema
+| Comando | O que faz |
+|---|---|
+| \`ps aux\` | processos rodando |
+| \`ss -tunap\` | conexões de rede e portas abertas |
+| \`last\` | quem fez login e de onde |
+| \`crontab -l\` | tarefas agendadas do usuário atual |
+| \`sha256sum arquivo\` | hash do arquivo, para consultar no Threat Intel |
+
+## Teclado
+- **Tab** completa comandos e nomes de arquivos.
+- **Seta para cima / para baixo** percorre os comandos anteriores.
+- **Ctrl+L** limpa a tela, **Ctrl+C** cancela a linha.
+- \`help\` lista todos os comandos que este terminal conhece.
+
+> Em servidores de produção você só tem acesso de leitura. Olhe, conte e copie as evidências para o relatório: nunca altere nada.`,
   },
 }
