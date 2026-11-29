@@ -18,6 +18,7 @@ export type AppId =
   | 'terminal'
   | 'chat'
   | 'forum'
+  | 'feedback'
 
 export interface Track {
   id: string

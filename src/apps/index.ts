@@ -12,6 +12,7 @@ import { Profile } from './Profile'
 import { Terminal } from './Terminal'
 import { Chat } from './Chat'
 import { Forum } from './Forum'
+import { Feedback } from './Feedback'
 
 export const APP_COMPONENTS: Record<AppId, ComponentType> = {
   missions: Missions,
@@ -26,4 +27,5 @@ export const APP_COMPONENTS: Record<AppId, ComponentType> = {
   terminal: Terminal,
   chat: Chat,
   forum: Forum,
+  feedback: Feedback,
 }
