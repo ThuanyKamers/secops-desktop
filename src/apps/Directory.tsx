@@ -18,7 +18,7 @@ export function Directory() {
   return (
     <div className="app dir-app">
       <div className="dir-list">
-        <input className="grow" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('directory.search')} aria-label={t('directory.search')} />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('directory.search')} aria-label={t('directory.search')} />
         <div className="table-wrap">
           <table className="grid">
             <thead>
