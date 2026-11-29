@@ -15,6 +15,7 @@ export type AppId =
   | 'firewall'
   | 'directory'
   | 'notes'
+  | 'terminal'
 
 export interface Track {
   id: string
@@ -109,6 +110,77 @@ export interface MissionData {
   wiki: WikiPage[]
   /** IPs already blocked when the mission starts */
   blockedIps: string[]
+  /** servers the Terminal can reach with ssh during this mission */
+  servers?: ShellHost[]
+}
+
+// ---- simulated shell -----------------------------------------------------
+
+export interface ShellProc {
+  user: string
+  pid: number
+  ppid: number
+  cpu: number
+  mem: number
+  /** HH:MM */
+  start: string
+  /** cumulative CPU time, e.g. 0:12 */
+  time: string
+  tty?: string
+  stat?: string
+  cmd: string
+}
+
+export interface ShellSocket {
+  proto: 'tcp' | 'udp'
+  state: 'LISTEN' | 'ESTAB' | 'TIME-WAIT' | 'UNCONN'
+  local: string
+  peer: string
+  pid?: number
+  prog?: string
+}
+
+export interface ShellLogin {
+  user: string
+  tty: string
+  from: string
+  /** ISO timestamps; no end = still logged in */
+  start: string
+  end?: string
+}
+
+export interface FileMeta {
+  owner?: string
+  group?: string
+  /** e.g. -rw-r----- */
+  mode?: string
+  /** ISO timestamp */
+  mtime?: string
+}
+
+export interface ShellHost {
+  hostname: string
+  fqdn?: string
+  ip?: string
+  user: string
+  groups?: string[]
+  home: string
+  /** which shell the prompt imitates */
+  flavor: 'bash' | 'zsh' | 'arch' | 'pwsh'
+  /** absolute path -> file content; directories are inferred from the paths */
+  files: Record<string, string>
+  /** extra (empty) directories */
+  dirs?: string[]
+  meta?: Record<string, FileMeta>
+  /** ISO time the session starts at, on this host's clock */
+  now: string
+  uname?: string
+  motd?: string
+  lastLogin?: string
+  procs?: ShellProc[]
+  sockets?: ShellSocket[]
+  logins?: ShellLogin[]
+  crontab?: Record<string, string>
 }
 
 export interface Mission {
@@ -138,6 +210,7 @@ export type GameEvent =
   | { type: 'alert.assign'; alertId: string; to: string }
   | { type: 'alert.status'; alertId: string; status: AlertStatus }
   | { type: 'wiki.open'; page: string }
+  | { type: 'term.cmd'; host: string; cmd: string }
 
 export interface GameSnapshot {
   data: MissionData

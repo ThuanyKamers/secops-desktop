@@ -1,5 +1,5 @@
 // Minimal Markdown renderer for Wiki pages: headings, paragraphs, lists, tables,
-// blockquotes, **bold**, *italic*, `code` and [links](#page-id) between pages.
+// blockquotes, ```fenced code```, **bold**, *italic*, `code` and [links](#page-id) between pages.
 import type { ReactNode } from 'react'
 
 type LinkHandler = (target: string) => void
@@ -44,7 +44,15 @@ export function Markdown({ source, onLink }: { source: string; onLink: LinkHandl
   while (i < lines.length) {
     const line = lines[i]
     if (!line.trim()) { i++; continue }
-    const h = /^(#{1,3})\s+(.*)$/.exec(line)
+    if (line.startsWith('```')) {
+      const code: string[] = []
+      i++
+      while (i < lines.length && !lines[i].startsWith('```')) code.push(lines[i++])
+      i++
+      blocks.push(<pre key={k++} className="md-code"><code>{code.join('\n')}</code></pre>)
+      continue
+    }
+    const h =/^(#{1,3})\s+(.*)$/.exec(line)
     if (h) {
       const level = h[1].length
       const content = inline(h[2], onLink, k)
@@ -86,7 +94,7 @@ export function Markdown({ source, onLink }: { source: string; onLink: LinkHandl
       continue
     }
     const para: string[] = []
-    while (i < lines.length && lines[i].trim() && !/^(#|\||>|\s*([-*]|\d+\.)\s)/.test(lines[i])) para.push(lines[i++])
+    while (i < lines.length && lines[i].trim() && !/^(#|\||>|```|\s*([-*]|\d+\.)\s)/.test(lines[i])) para.push(lines[i++])
     blocks.push(<p key={k++}>{para.map((p, j) => <span key={j}>{j > 0 && <br />}{inline(p, onLink, j)}</span>)}</p>)
   }
   return <div className="md">{blocks}</div>

@@ -37,6 +37,7 @@ export const ui = {
     directory: 'Directorio',
     profile: "Perfil",
     notes: 'Bloc de notas',
+    terminal: 'Terminal',
   },
   window: { close: 'Cerrar', minimize: 'Minimizar', maximize: 'Maximizar' },
   mac: {
@@ -187,6 +188,7 @@ export const ui = {
     newBadges: "Nuevas insignias desbloqueadas",
     profile: "Ver perfil",
   },
+  terminal: { output: 'Salida del terminal', input: 'Línea de comandos' },
   notes: {
     placeholder: 'Apunta IPs, usuarios, horas y todo lo que encuentres. Las notas se guardan en este navegador.',
     clear: 'Borrar',
@@ -456,5 +458,68 @@ Responde a las cinco W:
 Incluye también los **indicadores de compromiso (IOCs)**: IPs, dominios, hashes, cuentas, y las **acciones ya tomadas** (bloqueado, cuenta bloqueada...).
 
 Escríbelo para que alguien que no ha visto la alerta lo entienda en un minuto.`,
+  },
+  terminal: {
+    title: 'Chuleta del terminal',
+    body: `# Chuleta del terminal
+
+Los servidores que no están en el SIEM se investigan por **SSH**, con comandos Linux de siempre. Estos son los que más vas a usar.
+
+## Conectarse y moverse
+| Comando | Qué hace |
+|---|---|
+| \`ssh analyst@web-01.orbitae.example\` | abre una sesión en un servidor |
+| \`pwd\` | ¿dónde estoy? |
+| \`ls -lh\` | lista archivos con tamaño, propietario y fecha |
+| \`cd /var/log/nginx\` | entra en una carpeta (\`cd ..\` sube, \`cd ~\` vuelve a casa) |
+| \`exit\` | cierra la sesión |
+
+## Leer archivos
+| Comando | Qué hace |
+|---|---|
+| \`cat archivo\` | muestra el archivo entero |
+| \`head -n 20 archivo\` | primeras 20 líneas |
+| \`tail -n 20 archivo\` | últimas 20 líneas |
+| \`wc -l archivo\` | cuenta líneas |
+
+## Buscar
+| Comando | Qué hace |
+|---|---|
+| \`grep 203.0.113.9 archivo\` | líneas que contienen el texto |
+| \`grep -i union archivo\` | ignora mayúsculas y minúsculas |
+| \`grep -c patrón archivo\` | solo cuenta las líneas que coinciden |
+| \`grep -v healthz archivo\` | líneas que **no** coinciden |
+
+\`grep -E 'UNION|SLEEP' archivo\` encuentra cualquiera de los dos patrones.
+
+## Combinar con tuberías
+La tubería \`|\` pasa la salida de un comando al siguiente. Esta es la línea clásica de los "top talkers": toma el primer campo (la IP), ordena, cuenta repeticiones y ordena por la cuenta:
+
+\`\`\`
+awk '{print $1}' access.log | sort | uniq -c | sort -rn | head
+\`\`\`
+
+- \`awk '{print $1, $9}'\` muestra los campos 1 y 9 (separados por espacios).
+- \`awk -F'"' '{print $6}'\` separa por comillas: en un log web, el campo 6 es el User-Agent.
+- \`awk '$9 == 500'\` deja solo las líneas cuyo 9.º campo es 500.
+- \`cut -d' ' -f1\` es otra forma de sacar el primer campo.
+- \`sort -u\` quita duplicados, \`uniq -c\` los cuenta (después de \`sort\`).
+
+## Estado del sistema
+| Comando | Qué hace |
+|---|---|
+| \`ps aux\` | procesos en ejecución |
+| \`ss -tunap\` | conexiones de red y puertos en escucha |
+| \`last\` | quién inició sesión y desde dónde |
+| \`crontab -l\` | tareas programadas del usuario actual |
+| \`sha256sum archivo\` | hash del archivo, para buscarlo en Threat Intel |
+
+## Teclado
+- **Tab** completa comandos y nombres de archivo.
+- **Flecha arriba / abajo** recorre los comandos anteriores.
+- **Ctrl+L** limpia la pantalla, **Ctrl+C** cancela la línea.
+- \`help\` lista todos los comandos que conoce este terminal.
+
+> En los servidores de producción solo tienes acceso de lectura. Mira, cuenta y copia las evidencias al informe: nunca cambies nada.`,
   },
 }

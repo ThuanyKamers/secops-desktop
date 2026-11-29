@@ -9,6 +9,11 @@ import m_pt from '../content/missions/soc-01-vpn-bruteforce/locales/pt'
 import m_es from '../content/missions/soc-01-vpn-bruteforce/locales/es'
 import m_de from '../content/missions/soc-01-vpn-bruteforce/locales/de'
 import m_fr from '../content/missions/soc-01-vpn-bruteforce/locales/fr'
+import m2_en from '../content/missions/soc-02-web-sqli/locales/en'
+import m2_pt from '../content/missions/soc-02-web-sqli/locales/pt'
+import m2_es from '../content/missions/soc-02-web-sqli/locales/es'
+import m2_de from '../content/missions/soc-02-web-sqli/locales/de'
+import m2_fr from '../content/missions/soc-02-web-sqli/locales/fr'
 
 function keys(o: unknown, prefix = ''): string[] {
   if (typeof o !== 'object' || o === null) return [prefix]
@@ -16,11 +21,12 @@ function keys(o: unknown, prefix = ''): string[] {
 }
 
 describe('translations', () => {
-  const sets = { pt: [pt, m_pt], es: [es, m_es], de: [de, m_de], fr: [fr, m_fr] } as const
-  for (const [lang, [ui, mission]] of Object.entries(sets)) {
+  const sets = { pt: [pt, m_pt, m2_pt], es: [es, m_es, m2_es], de: [de, m_de, m2_de], fr: [fr, m_fr, m2_fr] } as const
+  for (const [lang, [ui, mission, mission2]] of Object.entries(sets)) {
     it(`${lang} has the same keys as English`, () => {
       expect(keys(ui)).toEqual(keys(en))
       expect(keys(mission)).toEqual(keys(m_en))
+      expect(keys(mission2)).toEqual(keys(m2_en))
     })
   }
 })

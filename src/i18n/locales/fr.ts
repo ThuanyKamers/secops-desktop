@@ -37,6 +37,7 @@ export const ui = {
     directory: 'Annuaire',
     profile: "Profil",
     notes: 'Bloc-notes',
+    terminal: 'Terminal',
   },
   window: { close: 'Fermer', minimize: 'Réduire', maximize: 'Agrandir' },
   mac: {
@@ -187,6 +188,7 @@ export const ui = {
     newBadges: "Nouveaux badges débloqués",
     profile: "Voir le profil",
   },
+  terminal: { output: 'Sortie du terminal', input: 'Ligne de commande' },
   notes: {
     placeholder: 'Notez les IP, identifiants, heures et tout ce que vous trouvez. Les notes sont enregistrées dans ce navigateur.',
     clear: 'Effacer',
@@ -456,5 +458,68 @@ Répondez aux cinq W :
 Listez aussi les **indicateurs de compromission (IOC)** : IP, domaines, hashes, comptes, ainsi que les **actions déjà menées** (bloqué, compte verrouillé…).
 
 Écrivez-le pour qu’une personne qui n’a pas vu l’alerte la comprenne en une minute.`,
+  },
+  terminal: {
+    title: 'Aide-mémoire du terminal',
+    body: `# Aide-mémoire du terminal
+
+Les serveurs qui ne sont pas dans le SIEM s'analysent en **SSH**, avec des commandes Linux classiques. Voici celles que vous utiliserez le plus.
+
+## Se connecter et se déplacer
+| Commande | Ce qu'elle fait |
+|---|---|
+| \`ssh analyst@web-01.orbitae.example\` | ouvre une session sur un serveur |
+| \`pwd\` | où suis-je ? |
+| \`ls -lh\` | liste les fichiers avec taille, propriétaire et date |
+| \`cd /var/log/nginx\` | entre dans un dossier (\`cd ..\` remonte, \`cd ~\` revient au dossier personnel) |
+| \`exit\` | ferme la session |
+
+## Lire des fichiers
+| Commande | Ce qu'elle fait |
+|---|---|
+| \`cat fichier\` | affiche tout le fichier |
+| \`head -n 20 fichier\` | les 20 premières lignes |
+| \`tail -n 20 fichier\` | les 20 dernières lignes |
+| \`wc -l fichier\` | compte les lignes |
+
+## Chercher
+| Commande | Ce qu'elle fait |
+|---|---|
+| \`grep 203.0.113.9 fichier\` | lignes qui contiennent le texte |
+| \`grep -i union fichier\` | ignore majuscules et minuscules |
+| \`grep -c motif fichier\` | compte seulement les lignes trouvées |
+| \`grep -v healthz fichier\` | lignes qui ne correspondent **pas** |
+
+\`grep -E 'UNION|SLEEP' fichier\` trouve l'un ou l'autre motif.
+
+## Combiner avec des pipes
+Le pipe \`|\` envoie la sortie d'une commande dans la suivante. Voici la ligne classique des « top talkers » : prendre le premier champ (l'IP), trier, compter les doublons, trier par nombre :
+
+\`\`\`
+awk '{print $1}' access.log | sort | uniq -c | sort -rn | head
+\`\`\`
+
+- \`awk '{print $1, $9}'\` affiche les champs 1 et 9 (séparés par des espaces).
+- \`awk -F'"' '{print $6}'\` découpe sur les guillemets : dans un log web, le champ 6 est le User-Agent.
+- \`awk '$9 == 500'\` ne garde que les lignes dont le 9e champ vaut 500.
+- \`cut -d' ' -f1\` est une autre façon de prendre le premier champ.
+- \`sort -u\` supprime les doublons, \`uniq -c\` les compte (après \`sort\`).
+
+## État du système
+| Commande | Ce qu'elle fait |
+|---|---|
+| \`ps aux\` | processus en cours |
+| \`ss -tunap\` | connexions réseau et ports en écoute |
+| \`last\` | qui s'est connecté, et d'où |
+| \`crontab -l\` | tâches planifiées de l'utilisateur courant |
+| \`sha256sum fichier\` | empreinte du fichier, à vérifier dans Threat Intel |
+
+## Clavier
+- **Tab** complète les commandes et les noms de fichiers.
+- **Flèche haut / bas** parcourt les commandes précédentes.
+- **Ctrl+L** efface l'écran, **Ctrl+C** annule la ligne.
+- \`help\` liste toutes les commandes connues de ce terminal.
+
+> Sur les serveurs de production, vous n'avez qu'un accès en lecture. Regardez, comptez, copiez les preuves dans le rapport : ne modifiez jamais rien.`,
   },
 }
