@@ -6,6 +6,7 @@ import { LANGS } from '../i18n'
 import { APP_COMPONENTS } from '../apps'
 import { AppIcon } from './AppIcon'
 import { Window } from './Window'
+import { MacShell, MacWallpaper } from './mac/MacShell'
 
 const ALL_APPS: AppId[] = ['missions', 'wiki', 'soc', 'siem', 'intel', 'firewall', 'directory', 'notes', 'profile']
 
@@ -85,40 +86,6 @@ function WindowsTaskbar() {
   )
 }
 
-function MacBars() {
-  const { t } = useTranslation()
-  const windows = useGame((s) => s.windows)
-  const zTop = useGame((s) => s.zTop)
-  const { toggleMin, openApp, logout } = useGame.getState()
-  const top = windows.find((w) => w.z === zTop && !w.minimized)
-  return (
-    <>
-      <header className="menubar mac-menubar">
-        <div className="mb-left">
-          <button className="mb-logo" onClick={logout} title={t('taskbar.logout')}>
-            <svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z" /></svg>
-          </button>
-          <strong>{top ? t(`apps.${top.app}`) : 'Finder'}</strong>
-        </div>
-        <div className="mb-right">
-          <LangSelect className="compact" />
-          <Clock withDate />
-        </div>
-      </header>
-      <footer className="dock mac-dock">
-        {ALL_APPS.map((a) => {
-          const w = windows.find((x) => x.app === a)
-          return (
-            <button key={a} className={`dock-app ${w ? 'open' : ''}`} title={t(`apps.${a}`)} onClick={() => (w ? toggleMin(a) : openApp(a))}>
-              <AppIcon app={a} size={44} />
-            </button>
-          )
-        })}
-      </footer>
-    </>
-  )
-}
-
 function LinuxBars() {
   const { t } = useTranslation()
   const windows = useGame((s) => s.windows)
@@ -154,6 +121,7 @@ export function Desktop() {
   const openApp = useGame((s) => s.openApp)
   return (
     <div className={`desktop os-${os}`}>
+      {os === 'macos' && <MacWallpaper />}
       {/* Linux and macOS launch apps from the dock, like the real systems; only Windows has desktop shortcuts */}
       {os === 'windows' && (
       <div className="desktop-icons">
@@ -174,7 +142,7 @@ export function Desktop() {
         )
       })}
       {os === 'windows' && <WindowsTaskbar />}
-      {os === 'macos' && <MacBars />}
+      {os === 'macos' && <MacShell apps={ALL_APPS} />}
       {os === 'linux' && <LinuxBars />}
     </div>
   )
