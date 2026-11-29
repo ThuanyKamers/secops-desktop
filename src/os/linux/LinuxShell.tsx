@@ -7,7 +7,7 @@ import { AppIcon } from '../AppIcon'
 import { SwitchOs } from '../SwitchOs'
 
 // An Arch Linux + Hyprland style "rice": floating waybar, rofi-like launcher, a small dock,
-// a fastfetch widget on the wallpaper and Hyprland's gradient window borders (see linux.css).
+// and Hyprland's gradient window borders (see linux.css).
 
 /** Stylised Arch-like mountain mark (not the official logo file). */
 export const ARCH_MARK = 'M12 1.8c-.9 2.3-1.5 3.8-2.4 5.8.6.6 1.3 1.3 2.4 2-1.2-.5-2-1-2.6-1.5C8.2 11 6.3 14.6 2.5 21.5c2.9-1.7 5.2-2.7 7.3-3.1-.1-.4-.1-.8-.1-1.2v-.1c.1-1.8 1-3.2 2.1-3.1 1.1.1 2 1.7 1.9 3.5 0 .3-.1.6-.1.9 2.1.4 4.3 1.4 7.2 3.1-.6-1.1-1.1-2-1.6-3-.8-.6-1.6-1.4-3.2-2.2 1.1.3 1.9.6 2.5 1C15.9 10.1 14.4 6.6 12 1.8Z'
@@ -29,7 +29,7 @@ function useNow(ms = 1000) {
   return now
 }
 
-/** Gently wandering fake system readings for the bar and fastfetch. */
+/** Gently wandering fake system readings for the bar. */
 function useStats() {
   const [s, setS] = useState({ cpu: 7, mem: 3.1 })
   useEffect(() => {
@@ -147,43 +147,6 @@ function Waybar({ apps }: { apps: AppId[] }) {
   )
 }
 
-function Fastfetch() {
-  const { t } = useTranslation()
-  const st = useStats()
-  const now = useNow(60000)
-  const [boot] = useState(() => Date.now())
-  const up = Math.max(1, Math.round((now.getTime() - boot) / 60000))
-  const rows: [string, string][] = [
-    ['OS', 'Arch Linux x86_64'],
-    ['Host', 'WS-03 · orbitae.example'],
-    ['Kernel', '6.12.4-arch1-1'],
-    ['Uptime', `${up} min`],
-    ['Packages', '1247 (pacman)'],
-    ['Shell', 'zsh 5.9'],
-    ['WM', 'Hyprland'],
-    ['Terminal', 'kitty'],
-    ['CPU', 'Orbitae SOC-1 (8) @ 3.8GHz'],
-    ['Memory', `${st.mem.toFixed(1)}GiB / 16GiB`],
-    [t('linux.agent'), 'EDR ✓'],
-  ]
-  return (
-    <aside className="fastfetch" aria-label="fastfetch">
-      <div className="ff-cmd"><span className="c-green">analyst</span><span className="wb-dim">@</span><span className="c-blue">ws-03</span> <span className="wb-dim">~</span> <span className="c-purple">❯</span> fastfetch</div>
-      <div className="ff-body">
-        <svg className="ff-logo" viewBox="0 0 24 24" aria-hidden><path fill="currentColor" d={ARCH_MARK} /></svg>
-        <dl>
-          <div className="ff-user"><span className="c-blue">analyst</span>@<span className="c-blue">ws-03</span></div>
-          <div className="ff-rule" aria-hidden>-----------------</div>
-          {rows.map(([k, v]) => (
-            <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
-          ))}
-          <div className="ff-colors" aria-hidden>{['#1a1b26', '#f7768e', '#9ece6a', '#e0af68', '#7aa2f7', '#bb9af7', '#7dcfff', '#c0caf5'].map((c) => <i key={c} style={{ background: c }} />)}</div>
-        </dl>
-      </div>
-    </aside>
-  )
-}
-
 function Dock({ apps }: { apps: AppId[] }) {
   const { t } = useTranslation()
   const windows = useGame((s) => s.windows)
@@ -205,7 +168,6 @@ function Dock({ apps }: { apps: AppId[] }) {
 export function LinuxShell({ apps }: { apps: AppId[] }) {
   return (
     <>
-      <Fastfetch />
       <Waybar apps={apps} />
       <Dock apps={apps} />
     </>
