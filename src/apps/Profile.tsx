@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useGame } from '../core/store'
 import { MISSIONS, getMission } from '../content'
@@ -6,6 +6,7 @@ import { BADGES, BADGE_XP, LEVELS, playerStats, streaks } from '../core/progress
 import { ActivityCalendar, ScoreChart } from './ProfileCharts'
 import {
   USERNAME_RE,
+  isUsernameFree,
   deleteAccount,
   removeAvatar,
   uploadAvatar,
@@ -35,36 +36,68 @@ function AvatarPicker({ fallback }: { fallback: string }) {
   const { t } = useTranslation()
   const { status, profile } = useAccount()
   const [busy, setBusy] = useState(false)
+  const [open, setOpen] = useState(false)
+  const wrap = useRef<HTMLDivElement>(null)
   const url = profile?.avatar_url
+  useEffect(() => {
+    if (!open) return
+    const down = (e: PointerEvent) => { if (!wrap.current?.contains(e.target as Node)) setOpen(false) }
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    window.addEventListener('pointerdown', down)
+    window.addEventListener('keydown', key)
+    return () => { window.removeEventListener('pointerdown', down); window.removeEventListener('keydown', key) }
+  }, [open])
   const face = url ? <img src={url} alt="" /> : <span aria-hidden>{fallback}</span>
   if (status !== 'signedIn') return <div className="pf-avatar" title={t('account.photoSignIn')}>{face}</div>
+  const run = async (job: () => Promise<unknown>) => { setOpen(false); setBusy(true); await job(); setBusy(false) }
   return (
-    <div className="pf-avatar-wrap">
-      <label className={`pf-avatar editable ${busy ? 'busy' : ''}`} title={t('account.photoChange')}>
+    <div className="pf-avatar-wrap" ref={wrap}>
+      <button
+        className={`pf-avatar editable ${busy ? 'busy' : ''}`}
+        title={busy ? t('account.photoUploading') : t('account.photoChange')}
+        aria-label={t('account.photoChange')}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        disabled={busy}
+        onClick={() => setOpen((v) => !v)}
+      >
         {face}
         <span className="pf-avatar-edit" aria-hidden>📷</span>
-        <input
-          type="file"
-          accept="image/png,image/jpeg,image/webp,image/gif"
-          className="visually-hidden"
-          aria-label={t('account.photoChange')}
-          disabled={busy}
-          onChange={async (e) => {
-            const f = e.target.files?.[0]
-            e.target.value = ''
-            if (!f) return
-            setBusy(true)
-            await uploadAvatar(f)
-            setBusy(false)
-          }}
-        />
-      </label>
-      {url && !busy && (
-        <button className="link small" onClick={async () => { setBusy(true); await removeAvatar(); setBusy(false) }}>{t('account.photoRemove')}</button>
+      </button>
+      {open && (
+        <div className="pf-photo-menu" role="menu">
+          <label className="pf-photo-item" role="menuitem">
+            {t('account.photoChange')}
+            <input
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/gif"
+              className="visually-hidden"
+              onChange={(e) => {
+                const f = e.target.files?.[0]
+                e.target.value = ''
+                if (f) void run(() => uploadAvatar(f))
+              }}
+            />
+          </label>
+          {url && <button className="pf-photo-item danger" role="menuitem" onClick={() => void run(removeAvatar)}>{t('account.photoRemove')}</button>}
+          <p className="pf-photo-hint">{t('account.photoHint')}</p>
+        </div>
       )}
-      <span className="muted small pf-photo-hint">{busy ? t('account.photoUploading') : t('account.photoHint')}</span>
     </div>
   )
+}
+
+/** Asks the server, after a short pause in typing, whether a username is still free. */
+function useUsernameCheck(username: string, current: string | undefined) {
+  const [res, setRes] = useState<{ name: string; free: boolean | null } | null>(null)
+  const skip = !username || username === current || !USERNAME_RE.test(username)
+  useEffect(() => {
+    if (skip) return
+    let live = true
+    const id = setTimeout(() => { void isUsernameFree(username).then((free) => { if (live) setRes({ name: username, free }) }) }, 400)
+    return () => { live = false; clearTimeout(id) }
+  }, [username, skip])
+  return skip || res?.name !== username ? null : res.free
 }
 
 function AccountCard() {
@@ -74,6 +107,7 @@ function AccountCard() {
   const [username, setUsername] = useState('')
   const [editing, setEditing] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const free = useUsernameCheck(editing ? username : '', profile?.username)
   const errText = error === 'username_taken' ? t('account.usernameTaken') : error?.startsWith('avatar_') ? t(`account.${error.replace('avatar_', 'avatarErr.')}`) : error
 
   if (status === 'loading') return <section className="account-card muted small">{t('account.loading')}</section>
@@ -103,8 +137,11 @@ function AccountCard() {
           <form className="row wrap" onSubmit={async (e) => { e.preventDefault(); if (await updateProfile({ username })) setEditing(false) }}>
             <span>@</span>
             <input value={username} onChange={(e) => setUsername(e.target.value.toLowerCase())} pattern={USERNAME_RE.source} maxLength={20} aria-label={t('account.username')} title={t('account.usernameRule')} autoFocus />
-            <button className="btn small primary" type="submit" disabled={!USERNAME_RE.test(username)}>{t('account.save')}</button>
+            <button className="btn small primary" type="submit" disabled={!USERNAME_RE.test(username) || free === false}>{t('account.save')}</button>
             <button className="btn small ghost" type="button" onClick={() => setEditing(false)}>{t('account.cancel')}</button>
+            <span className={`small ${free === false || (username && !USERNAME_RE.test(username)) ? 'error' : free ? 'success' : 'muted'}`} role="status" aria-live="polite">
+              {username && !USERNAME_RE.test(username) ? t('account.usernameRule') : free === false ? t('account.usernameTaken') : free && username !== profile?.username ? t('account.usernameFree') : ''}
+            </span>
           </form>
         ) : (
           <p>

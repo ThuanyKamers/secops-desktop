@@ -170,6 +170,19 @@ export async function signOut() {
   await sb.auth.signOut()
 }
 
+/** true if nobody else uses this username (null when the check could not run). */
+export async function isUsernameFree(username: string): Promise<boolean | null> {
+  const { userId } = useAccount.getState()
+  try {
+    const sb = await client()
+    const { data, error } = await sb.from('profiles').select('id').eq('username', username).limit(1)
+    if (error) return null
+    return data.length === 0 || data[0].id === userId
+  } catch {
+    return null
+  }
+}
+
 export async function updateProfile(patch: Partial<CloudProfile>): Promise<boolean> {
   const { userId } = useAccount.getState()
   if (!userId) return false

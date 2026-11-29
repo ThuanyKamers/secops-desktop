@@ -68,7 +68,7 @@ export const ui = {
     aboutNet: "Network",
     cc: { title: "Control Center", wifi: "Wi-Fi", on: "On", off: "Off", focus: "Do Not Disturb", display: "Display", sound: "Sound" },
   },
-  linux: { launcher: "App launcher", search: "Search apps…", noMatch: "No matching apps", noWindows: "No windows", agent: "Security agent" },
+  linux: { launcher: "App launcher", search: "Search apps…", noMatch: "No matching apps", noWindows: "No windows" },
   taskbar: { start: 'Start', logout: 'Sign out', language: 'Language', switchOs: 'Switch OS' },
   tracks: {
     soc: { name: 'Security Operations (SOC)', desc: 'Triage alerts, investigate in the SIEM, contain threats and report.' },
@@ -234,6 +234,7 @@ export const ui = {
     username: "Username",
     usernameRule: "3 to 20 characters: lowercase letters, numbers and _",
     usernameTaken: "That username is already taken.",
+    usernameFree: 'Available',
     save: "Save",
     cancel: "Cancel",
     edit: "Edit",

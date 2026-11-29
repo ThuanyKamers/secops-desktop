@@ -68,7 +68,7 @@ export const ui = {
     aboutNet: "Red",
     cc: { title: "Centro de control", wifi: "Wi-Fi", on: "Activado", off: "Desactivado", focus: "No molestar", display: "Pantalla", sound: "Sonido" },
   },
-  linux: { launcher: "Lanzador de apps", search: "Buscar apps…", noMatch: "Ninguna app coincide", noWindows: "Sin ventanas", agent: "Agente de seguridad" },
+  linux: { launcher: "Lanzador de apps", search: "Buscar apps…", noMatch: "Ninguna app coincide", noWindows: "Sin ventanas" },
   taskbar: { start: 'Inicio', logout: 'Cerrar sesión', language: 'Idioma', switchOs: 'Cambiar sistema' },
   tracks: {
     soc: { name: 'Operaciones de Seguridad (SOC)', desc: 'Clasifica alertas, investiga en el SIEM, contén amenazas e informa.' },
@@ -234,6 +234,7 @@ export const ui = {
     username: "Nombre de usuario",
     usernameRule: "De 3 a 20 caracteres: minúsculas, números y _",
     usernameTaken: "Ese nombre de usuario ya está en uso.",
+    usernameFree: 'Disponible',
     save: "Guardar",
     cancel: "Cancelar",
     edit: "Editar",
