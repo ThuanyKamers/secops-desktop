@@ -69,7 +69,7 @@ export const ui = {
     cc: { title: "Centre de contrôle", wifi: "Wi-Fi", on: "Activé", off: "Désactivé", focus: "Ne pas déranger", display: "Écran", sound: "Son" },
   },
   linux: { launcher: "Lanceur d'apps", search: "Rechercher des apps…", noMatch: "Aucune app trouvée", noWindows: "Aucune fenêtre", agent: "Agent de sécurité" },
-  taskbar: { start: 'Démarrer', logout: 'Se déconnecter', language: 'Langue' },
+  taskbar: { start: 'Démarrer', logout: 'Se déconnecter', language: 'Langue', switchOs: 'Changer de système' },
   tracks: {
     soc: { name: 'Opérations de sécurité (SOC)', desc: 'Triez les alertes, enquêtez dans le SIEM, contenez les menaces et rédigez des rapports.' },
     pentest: { name: 'Tests d’intrusion', desc: 'Trouvez et exploitez les failles avant les attaquants.' },

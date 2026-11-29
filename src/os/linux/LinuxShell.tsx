@@ -4,6 +4,7 @@ import { useGame } from '../../core/store'
 import type { AppId } from '../../core/types'
 import { LANGS } from '../../i18n'
 import { AppIcon } from '../AppIcon'
+import { SwitchOs } from '../SwitchOs'
 
 // An Arch Linux + Hyprland style "rice": floating waybar, rofi-like launcher, a small dock,
 // a fastfetch widget on the wallpaper and Hyprland's gradient window borders (see linux.css).
@@ -137,6 +138,7 @@ function Waybar({ apps }: { apps: AppId[] }) {
             </select>
           </label>
           <div className="wb-mod wb-clock" title={date}><span className="wb-dim">{date}</span> {time}</div>
+          <SwitchOs className="wb-mod wb-switch" />
           <button className="wb-mod wb-power" onClick={logout} title={t('taskbar.logout')} aria-label={t('taskbar.logout')}>⏻</button>
         </div>
       </header>
