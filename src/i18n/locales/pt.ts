@@ -234,6 +234,7 @@ export const ui = {
     username: "Nome de usuário",
     usernameRule: "3 a 20 caracteres: letras minúsculas, números e _",
     usernameTaken: "Esse nome de usuário já está em uso.",
+    usernameFree: 'Disponível',
     save: "Salvar",
     cancel: "Cancelar",
     edit: "Editar",

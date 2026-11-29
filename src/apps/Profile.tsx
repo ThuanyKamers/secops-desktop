@@ -6,6 +6,7 @@ import { BADGES, BADGE_XP, LEVELS, playerStats, streaks } from '../core/progress
 import { ActivityCalendar, ScoreChart } from './ProfileCharts'
 import {
   USERNAME_RE,
+  isUsernameFree,
   deleteAccount,
   removeAvatar,
   uploadAvatar,
@@ -67,6 +68,19 @@ function AvatarPicker({ fallback }: { fallback: string }) {
   )
 }
 
+/** Asks the server, after a short pause in typing, whether a username is still free. */
+function useUsernameCheck(username: string, current: string | undefined) {
+  const [res, setRes] = useState<{ name: string; free: boolean | null } | null>(null)
+  const skip = !username || username === current || !USERNAME_RE.test(username)
+  useEffect(() => {
+    if (skip) return
+    let live = true
+    const id = setTimeout(() => { void isUsernameFree(username).then((free) => { if (live) setRes({ name: username, free }) }) }, 400)
+    return () => { live = false; clearTimeout(id) }
+  }, [username, skip])
+  return skip || res?.name !== username ? null : res.free
+}
+
 function AccountCard() {
   const { t } = useTranslation()
   const { status, profile, error, emailSent, syncing } = useAccount()
@@ -74,6 +88,7 @@ function AccountCard() {
   const [username, setUsername] = useState('')
   const [editing, setEditing] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const free = useUsernameCheck(editing ? username : '', profile?.username)
   const errText = error === 'username_taken' ? t('account.usernameTaken') : error?.startsWith('avatar_') ? t(`account.${error.replace('avatar_', 'avatarErr.')}`) : error
 
   if (status === 'loading') return <section className="account-card muted small">{t('account.loading')}</section>
@@ -103,8 +118,11 @@ function AccountCard() {
           <form className="row wrap" onSubmit={async (e) => { e.preventDefault(); if (await updateProfile({ username })) setEditing(false) }}>
             <span>@</span>
             <input value={username} onChange={(e) => setUsername(e.target.value.toLowerCase())} pattern={USERNAME_RE.source} maxLength={20} aria-label={t('account.username')} title={t('account.usernameRule')} autoFocus />
-            <button className="btn small primary" type="submit" disabled={!USERNAME_RE.test(username)}>{t('account.save')}</button>
+            <button className="btn small primary" type="submit" disabled={!USERNAME_RE.test(username) || free === false}>{t('account.save')}</button>
             <button className="btn small ghost" type="button" onClick={() => setEditing(false)}>{t('account.cancel')}</button>
+            <span className={`small ${free === false || (username && !USERNAME_RE.test(username)) ? 'error' : free ? 'success' : 'muted'}`} role="status" aria-live="polite">
+              {username && !USERNAME_RE.test(username) ? t('account.usernameRule') : free === false ? t('account.usernameTaken') : free && username !== profile?.username ? t('account.usernameFree') : ''}
+            </span>
           </form>
         ) : (
           <p>
