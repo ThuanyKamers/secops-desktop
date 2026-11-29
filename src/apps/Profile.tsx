@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useGame } from '../core/store'
 import { MISSIONS, getMission } from '../content'
@@ -36,34 +36,53 @@ function AvatarPicker({ fallback }: { fallback: string }) {
   const { t } = useTranslation()
   const { status, profile } = useAccount()
   const [busy, setBusy] = useState(false)
+  const [open, setOpen] = useState(false)
+  const wrap = useRef<HTMLDivElement>(null)
   const url = profile?.avatar_url
+  useEffect(() => {
+    if (!open) return
+    const down = (e: PointerEvent) => { if (!wrap.current?.contains(e.target as Node)) setOpen(false) }
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    window.addEventListener('pointerdown', down)
+    window.addEventListener('keydown', key)
+    return () => { window.removeEventListener('pointerdown', down); window.removeEventListener('keydown', key) }
+  }, [open])
   const face = url ? <img src={url} alt="" /> : <span aria-hidden>{fallback}</span>
   if (status !== 'signedIn') return <div className="pf-avatar" title={t('account.photoSignIn')}>{face}</div>
+  const run = async (job: () => Promise<unknown>) => { setOpen(false); setBusy(true); await job(); setBusy(false) }
   return (
-    <div className="pf-avatar-wrap">
-      <label className={`pf-avatar editable ${busy ? 'busy' : ''}`} title={t('account.photoChange')}>
+    <div className="pf-avatar-wrap" ref={wrap}>
+      <button
+        className={`pf-avatar editable ${busy ? 'busy' : ''}`}
+        title={busy ? t('account.photoUploading') : t('account.photoChange')}
+        aria-label={t('account.photoChange')}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        disabled={busy}
+        onClick={() => setOpen((v) => !v)}
+      >
         {face}
         <span className="pf-avatar-edit" aria-hidden>📷</span>
-        <input
-          type="file"
-          accept="image/png,image/jpeg,image/webp,image/gif"
-          className="visually-hidden"
-          aria-label={t('account.photoChange')}
-          disabled={busy}
-          onChange={async (e) => {
-            const f = e.target.files?.[0]
-            e.target.value = ''
-            if (!f) return
-            setBusy(true)
-            await uploadAvatar(f)
-            setBusy(false)
-          }}
-        />
-      </label>
-      {url && !busy && (
-        <button className="link small" onClick={async () => { setBusy(true); await removeAvatar(); setBusy(false) }}>{t('account.photoRemove')}</button>
+      </button>
+      {open && (
+        <div className="pf-photo-menu" role="menu">
+          <label className="pf-photo-item" role="menuitem">
+            {t('account.photoChange')}
+            <input
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/gif"
+              className="visually-hidden"
+              onChange={(e) => {
+                const f = e.target.files?.[0]
+                e.target.value = ''
+                if (f) void run(() => uploadAvatar(f))
+              }}
+            />
+          </label>
+          {url && <button className="pf-photo-item danger" role="menuitem" onClick={() => void run(removeAvatar)}>{t('account.photoRemove')}</button>}
+          <p className="pf-photo-hint">{t('account.photoHint')}</p>
+        </div>
       )}
-      <span className="muted small pf-photo-hint">{busy ? t('account.photoUploading') : t('account.photoHint')}</span>
     </div>
   )
 }
