@@ -4,7 +4,6 @@ export const ui = {
     subtitle: 'Um jogo prático de treinamento em cibersegurança. Faça tarefas reais de segurança numa estação de trabalho simulada, guiada pelo mesmo tipo de documentação que os times usam no dia a dia.',
     chooseOs: 'Escolha sua estação de trabalho',
     language: 'Idioma',
-    start: 'Ligar',
     footer: 'Projeto de portfólio de Thuany Kamers',
     tag: "Simulador de treinamento SOC",
     status: "Sistemas online",
@@ -12,6 +11,12 @@ export const ui = {
     boot: "Iniciar",
     stats: { missions: "Missões", tracks: "Trilhas de carreira", languages: "Idiomas" },
     os: { windows: 'Windows', macos: 'macOS', linux: 'Linux' },
+  },
+  seq: {
+    title: "Iniciando estação {{os}}",
+    granted: "Acesso liberado",
+    skip: "Esc para pular",
+    secure: "Login seguro",
   },
   login: {
     user: 'Analista de Segurança',
@@ -46,7 +51,6 @@ export const ui = {
     title: 'Central de Treinamento',
     intro: 'Bem-vinda(o) à Orbitae Logistics. Escolha uma missão. Cada uma chega como o trabalho de verdade: um ticket, um runbook na Wiki e as ferramentas na sua área de trabalho.',
     comingSoon: 'Em breve',
-    start: 'Iniciar missão',
     restart: 'Recomeçar',
     resume: 'Continuar',
     abandon: 'Abandonar missão',
