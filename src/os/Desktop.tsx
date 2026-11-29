@@ -10,7 +10,7 @@ import { SwitchOs } from './SwitchOs'
 import { MacShell, MacWallpaper } from './mac/MacShell'
 import { ArchWallpaper, LinuxShell } from './linux/LinuxShell'
 
-const ALL_APPS: AppId[] = ['missions', 'wiki', 'soc', 'siem', 'intel', 'firewall', 'directory', 'terminal', 'notes', 'profile']
+const ALL_APPS: AppId[] = ['missions', 'wiki', 'soc', 'siem', 'intel', 'firewall', 'directory', 'terminal', 'notes', 'chat', 'forum', 'profile']
 
 function useClock() {
   const [now, setNow] = useState(() => new Date())
