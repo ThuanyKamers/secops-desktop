@@ -58,7 +58,6 @@
   min-width: 300px;
 }
 .window.maximized { left: 0 !important; top: 0; width: 100%; height: calc(100% - 48px); border-radius: 0; }
-.os-macos .window.maximized { top: 28px; height: calc(100% - 28px - 78px); }
 .os-linux .window.maximized { top: 32px; left: 72px !important; width: calc(100% - 72px); height: calc(100% - 32px); }
 .win-title {
   display: flex; align-items: center; gap: 8px;
@@ -80,15 +79,6 @@
 .os-windows .wc:hover { background: var(--bg-3); }
 .os-windows .wc-close:hover { background: #c42b1c; }
 .os-windows .wc-close:hover::before, .os-windows .wc-close:hover::after { background: #fff; }
-/* macOS traffic lights (left, order: close, min, max) */
-.os-macos .win-title { padding-left: 12px; justify-content: flex-start; }
-.os-macos .win-controls { order: -1; gap: 8px; align-items: center; margin-right: 6px; flex-direction: row-reverse; }
-.os-macos .wc { width: 12px; height: 12px; border-radius: 50%; }
-.os-macos .wc-close { background: #ff5f57; order: 3; }
-.os-macos .wc-min { background: #febc2e; order: 2; }
-.os-macos .wc-max { background: #28c840; order: 1; }
-.os-macos .win-name { text-align: center; padding-right: 70px; font-weight: 600; }
-.os-macos .window:not(.focused) .wc { background: #d0d0d0; }
 /* Linux (GNOME-like) round buttons on the right */
 .os-linux .win-title { background: #303030; height: 44px; }
 .os-linux .win-name { text-align: center; font-weight: 700; }
@@ -128,23 +118,17 @@
 .lang-select option { color: #000; }
 .lang-select.compact { border-color: transparent; }
 
-/* ---------- macOS menubar + dock ---------- */
+/* ---------- menubars + docks (macOS lives in macos.css) ---------- */
 .menubar {
   position: absolute; top: 0; left: 0; right: 0; z-index: 100000;
   display: flex; align-items: center; justify-content: space-between; padding: 0 12px; color: #fff; font-size: 13px;
 }
-.mac-menubar { height: 28px; background: #00000033; backdrop-filter: blur(20px); }
 .mb-left, .mb-right { display: flex; align-items: center; gap: 12px; }
 .mb-logo, .mb-power { border: 0; background: transparent; color: inherit; display: grid; place-items: center; padding: 2px 4px; }
 .dock {
   position: absolute; z-index: 100000; display: flex; gap: 6px; padding: 6px;
 }
-.mac-dock {
-  bottom: 8px; left: 50%; transform: translateX(-50%);
-  background: #ffffff38; backdrop-filter: blur(20px); border: 1px solid #ffffff4d; border-radius: 18px;
-}
 .dock-app { border: 0; background: transparent; padding: 2px; position: relative; transition: transform 0.15s; }
-.mac-dock .dock-app:hover { transform: translateY(-6px) scale(1.1); }
 .dock-app.open::after { content: ''; position: absolute; bottom: -4px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #fff; }
 
 /* ---------- Linux topbar + dock ---------- */
@@ -161,10 +145,9 @@
 
 @media (max-width: 760px) {
   .desktop-icons { flex-direction: row; right: 12px; bottom: auto; }
-  .window.maximized, .os-linux .window.maximized, .os-macos .window.maximized { left: 0 !important; width: 100%; }
+  .window.maximized, .os-linux .window.maximized { left: 0 !important; width: 100%; }
   .os-linux .linux-dock { top: auto; bottom: 0; width: 100%; height: 58px; flex-direction: row; justify-content: center; padding: 4px; }
   .os-linux .window.maximized { height: calc(100% - 32px - 58px); }
   .tb-right { display: none; }
   .tb-start, .tb-app { width: 36px; }
-  .mac-dock .dock-app .app-icon { width: 36px !important; height: 36px !important; }
 }
