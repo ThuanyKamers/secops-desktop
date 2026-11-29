@@ -38,10 +38,14 @@ select pg_temp.expect_error($q$update public.profiles set id = '22222222-2222-22
 select pg_temp.expect_error($q$insert into public.user_badges (badge_id) values ('not_a_badge')$q$, 'an unknown badge');
 select pg_temp.expect_error($q$insert into public.user_badges (user_id, badge_id) values ('22222222-2222-2222-2222-222222222222', 'perfect')$q$, 'giving a badge to another player');
 
-update public.attempts set score = 0;
-delete from public.attempts;
+select pg_temp.expect_error($q$update public.attempts set score = 0$q$, 'editing an attempt');
+select pg_temp.expect_error($q$delete from public.attempts$q$, 'deleting an attempt');
+select pg_temp.expect_error($q$insert into public.profiles (id, username) values (gen_random_uuid(), 'fake')$q$, 'creating a profile from the browser');
+select pg_temp.expect_error($q$update public.missions set max_score = 1$q$, 'editing a mission');
 update public.profiles set username = 'hacked' where id = '22222222-2222-2222-2222-222222222222';
-update public.profiles set username = 'thuany';
+-- The same statement the app sends (PATCH ... returning the new row).
+update public.profiles set username = 'thuany', display_name = 'Thuany'
+  where id = '11111111-1111-1111-1111-111111111111' returning username, display_name, avatar_url;
 insert into public.user_badges (badge_id) values ('perfect');
 
 do $$ begin
