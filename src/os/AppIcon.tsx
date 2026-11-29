@@ -200,6 +200,30 @@ const ICONS: Record<AppId, Draw> = {
       </g>
     </>
   ),
+  // Terminal: a dark console window with a prompt and a blinking cursor
+  terminal: (id, url) => (
+    <>
+      <defs>
+        {lin(id('bg'), [[0, '#334155'], [1, '#0b1120']])}
+        {lin(id('scr'), [[0, '#111827'], [1, '#030712']])}
+        <radialGradient id={id('glow')} cx="0.3" cy="0.45" r="0.6">
+          <stop offset="0" stopColor="#22c55e" stopOpacity="0.28" />
+          <stop offset="1" stopColor="#22c55e" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="64" height="64" fill={url('bg')} />
+      <rect x="7" y="11" width="50" height="42" rx="6" fill="#000" opacity="0.35" transform="translate(0 2)" />
+      <rect x="7" y="11" width="50" height="42" rx="6" fill={url('scr')} stroke="#475569" strokeWidth="1" />
+      <path d="M7 17a6 6 0 0 1 6-6h38a6 6 0 0 1 6 6v2H7z" fill="#1f2937" />
+      <circle cx="13" cy="15" r="1.5" fill="#f87171" />
+      <circle cx="18" cy="15" r="1.5" fill="#fbbf24" />
+      <circle cx="23" cy="15" r="1.5" fill="#4ade80" />
+      <rect x="7" y="19" width="50" height="34" fill={url('glow')} />
+      <path d="m15 28 8 6-8 6" fill="none" stroke="#4ade80" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="27" y="39" width="13" height="3.4" rx="1.4" fill="#4ade80" />
+      <path d="M15 47h22" stroke="#334155" strokeWidth="1.6" strokeLinecap="round" />
+    </>
+  ),
   // Profile: medal with a star on a ribbon
   profile: (id, url) => (
     <>
