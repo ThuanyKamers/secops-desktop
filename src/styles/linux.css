@@ -113,26 +113,6 @@ button.wb-mod:hover { border-color: rgba(122, 162, 247, 0.5); }
 .rofi-list button.sel { background: rgba(122, 162, 247, 0.18); color: var(--tn-blue); box-shadow: inset 3px 0 0 var(--tn-blue); }
 .rofi-empty { padding: 10px; color: var(--tn-fg-dim); }
 
-/* fastfetch widget */
-.fastfetch {
-  position: absolute; right: 24px; bottom: 90px; z-index: 1;
-  font-family: 'JetBrains Mono Variable', var(--mono); font-size: 12px; color: var(--tn-fg);
-  background: rgba(22, 22, 30, 0.78); border: 2px solid rgba(122, 162, 247, 0.35); border-radius: 12px;
-  padding: 12px 16px 14px; backdrop-filter: blur(8px);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
-}
-.ff-cmd { margin-bottom: 10px; }
-.ff-body { display: flex; gap: 18px; align-items: flex-start; }
-.ff-logo { width: 92px; height: 92px; color: var(--arch); flex: none; filter: drop-shadow(0 0 12px rgba(23, 147, 209, 0.5)); }
-.fastfetch dl { margin: 0; display: flex; flex-direction: column; gap: 1px; white-space: nowrap; }
-.fastfetch dl > div { display: flex; gap: 6px; }
-.fastfetch dt { color: var(--arch); font-weight: 700; }
-.fastfetch dt::after { content: ':'; color: var(--tn-fg); font-weight: 400; }
-.fastfetch dd { margin: 0; }
-.ff-user { font-weight: 700; }
-.ff-rule { color: var(--tn-fg-dim); }
-.ff-colors { margin-top: 8px; gap: 0 !important; }
-.ff-colors i { width: 18px; height: 12px; }
 
 /* dock (nwg-dock style) */
 .arch-dock {
@@ -174,7 +154,6 @@ button.wb-mod:hover { border-color: rgba(122, 162, 247, 0.5); }
 
 @media (max-width: 760px) {
   .wb-title, .wb-stats, .wb-ws, .wb-clock .wb-dim { display: none; }
-  .fastfetch { display: none; }
   .os-linux .window.maximized { top: 46px; left: 0 !important; width: 100%; height: calc(100% - 46px - 62px); border-radius: 0; }
   .arch-dock { gap: 1px; padding: 4px; max-width: calc(100% - 12px); }
   .ad-item { padding: 2px; }
