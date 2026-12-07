@@ -64,6 +64,7 @@ The project follows a small secure SDLC, so the code is held to the same standar
 - **Protected `main` branch:** changes only land through pull requests, and the CodeQL checks must pass before merging. Force pushes are blocked.
 - **Least-privilege CI:** each workflow job requests only the permissions it needs (`contents: read` by default; `security-events: write` only for uploading scan results; `pages: write` only for deploying).
 - **Tests in the pipeline:** the deploy workflow runs the unit tests before building, so a failing test never reaches the live site.
+- **Dependency updates:** [Dependabot](.github/dependabot.yml) opens weekly pull requests for npm packages and GitHub Actions, and each one goes through the same checks.
 - **Database security tested in CI:** player data lives in Supabase (Postgres) behind Row Level Security. The browser only holds the public key, so the [policies](supabase/migrations/0001_players.sql) are the security boundary: players can read and add only their own results, cannot edit or delete them, cannot touch other profiles, and the server re-checks every score against the mission's real maximum. [`rls.test.sql`](supabase/tests/rls.test.sql) attacks those rules on every pull request (forged scores, writing as another player, anonymous writes) and fails the build if any gets through.
 - **Player Chat and Forum with server-side rules:** [`0006_community.sql`](supabase/migrations/0006_community.sql) lets anyone read but only signed-in players post, as themselves, into fixed rooms and categories. Length limits, per-player rate limits (chat floods, thread spam), bans and locked threads are enforced by Postgres triggers and RLS, not by the browser. Players can edit and delete only their own posts; moderators can delete any post, pin or lock threads and ban accounts. Posts are rendered as plain text, so typed HTML never runs. [`rls_community.test.sql`](supabase/tests/rls_community.test.sql) tries each abuse case in CI.
 - **Privacy by design:** profiles hold only a username and display name (no email in public tables), and players can delete their account and all its data from the Profile app.
@@ -76,12 +77,13 @@ The project follows a small secure SDLC, so the code is held to the same standar
 - **Terminal:** a small read-only shell in `src/engine/shell.ts` over each mission's fake server: files with Unix permissions, pipes, `&&`, redirection into `~`, globs, Tab completion, and about 30 commands (`grep`, `awk`, `sort`, `uniq`, `cut`, `ps`, `ss`, `last`, `sha256sum`...).
 - **Chat and Forum:** `src/core/community.ts` talks to Supabase; the chat updates live over Supabase Realtime.
 - **Progression:** XP, levels and badges are computed from mission attempts in `src/core/progress.ts`; only the best attempt per mission gives XP, so replays can't farm points. Signed-in players sync attempts to Supabase and appear in the global ranking.
-- **Tests:** Vitest covers the query engine, the mission's logs and grading, and checks that every language has the same translation keys.
+- **Tests:** Vitest covers the SIEM query engine, the Terminal shell, each mission's logs and grading, XP and badge progression, the Chat and Forum helpers, and checks that every language has the same translation keys (and that no `t('...')` key is missing). Lint runs with oxlint.
 
 ```bash
 npm install
 npm run dev      # local dev server
 npm test         # unit tests
+npm run lint     # oxlint
 npm run build    # production build in dist/
 ```
 
