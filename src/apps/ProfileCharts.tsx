@@ -34,7 +34,8 @@ export function ScoreChart({ history }: { history: Attempt[] }) {
   const [wrapRef, width] = useWidth<HTMLDivElement>()
   const [active, setActive] = useState<number | null>(null)
 
-  const now = Date.now()
+  // fixed when the chart mounts, so the memo below is not recomputed on every render
+  const [now] = useState(() => Date.now())
   const { points, x0, x1 } = useMemo(() => {
     const sorted = [...history].sort((a, b) => a.at.localeCompare(b.at))
     const start = range === 'all' ? (sorted.length ? new Date(sorted[0].at).getTime() : now - 30 * DAY) : now - RANGE_DAYS[range] * DAY
