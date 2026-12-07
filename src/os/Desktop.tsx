@@ -68,13 +68,13 @@ function WindowsTaskbar() {
       <footer className="taskbar win-taskbar">
         <SwitchOs className="tb-switch" />
         <div className="tb-center">
-          <button className="tb-start" aria-label={t('taskbar.start')} onClick={() => setMenu((m) => !m)}>
+          <button className="tb-start" aria-label={t('taskbar.start')} aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
             <svg viewBox="0 0 24 24" width="20" height="20"><path fill="#38bdf8" d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z" /></svg>
           </button>
           {ALL_APPS.map((a) => {
             const w = windows.find((x) => x.app === a)
             return (
-              <button key={a} className={`tb-app ${w ? 'open' : ''} ${w && !w.minimized && w.z === zTop ? 'active' : ''}`} title={t(`apps.${a}`)} onClick={() => (w ? toggleMin(a) : openApp(a))}>
+              <button key={a} className={`tb-app ${w ? 'open' : ''} ${w && !w.minimized && w.z === zTop ? 'active' : ''}`} title={t(`apps.${a}`)} aria-label={t(`apps.${a}`)} onClick={() => (w ? toggleMin(a) : openApp(a))}>
                 <AppIcon app={a} size={26} />
               </button>
             )

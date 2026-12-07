@@ -1,0 +1,17 @@
+# Keeps dependencies and pinned GitHub Actions up to date.
+# Each update arrives as a pull request, so it still goes through CodeQL and the tests.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
