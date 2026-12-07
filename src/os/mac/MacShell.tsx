@@ -235,16 +235,16 @@ function ControlCenter({ onClose, brightness, setBrightness }: { onClose: () => 
   return (
     <div className="mac-cc" ref={ref} role="dialog" aria-label={t('mac.cc.title')}>
       <div className="cc-tile cc-net">
-        <button className={`cc-row ${wifi ? 'on' : ''}`} onClick={() => setWifi(!wifi)}>
+        <button className={`cc-row ${wifi ? 'on' : ''}`} aria-pressed={wifi} onClick={() => setWifi(!wifi)}>
           <span className="cc-dot">{Glyph.wifi}</span>
           <span><strong>{t('mac.cc.wifi')}</strong><small>{wifi ? 'Orbitae-Corp' : t('mac.cc.off')}</small></span>
         </button>
-        <button className={`cc-row ${bt ? 'on' : ''}`} onClick={() => setBt(!bt)}>
+        <button className={`cc-row ${bt ? 'on' : ''}`} aria-pressed={bt} onClick={() => setBt(!bt)}>
           <span className="cc-dot">{Glyph.bt}</span>
           <span><strong>Bluetooth</strong><small>{bt ? t('mac.cc.on') : t('mac.cc.off')}</small></span>
         </button>
       </div>
-      <button className={`cc-tile cc-row cc-focus ${dnd ? 'on' : ''}`} onClick={() => setDnd(!dnd)}>
+      <button className={`cc-tile cc-row cc-focus ${dnd ? 'on' : ''}`} aria-pressed={dnd} onClick={() => setDnd(!dnd)}>
         <span className="cc-dot">{Glyph.moon}</span>
         <span><strong>{t('mac.cc.focus')}</strong><small>{dnd ? t('mac.cc.on') : t('mac.cc.off')}</small></span>
       </button>
