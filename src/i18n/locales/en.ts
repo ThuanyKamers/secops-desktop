@@ -216,6 +216,7 @@ export const ui = {
       "rate_limited": "You are posting too fast. Wait a moment and try again.",
       "banned": "Your account can no longer post here.",
       "thread_locked": "This thread is locked, so it takes no new replies.",
+      "invalid_text": "That text has invisible or direction-flipping characters, or nothing visible. Please rewrite it.",
       "not_moderator": "Only moderators can do that.",
       "failed": "That did not work. Check your connection and try again."
     }
@@ -358,6 +359,8 @@ export const ui = {
     usernameRule: "3 to 20 characters: lowercase letters, numbers and _",
     usernameTaken: "That username is already taken.",
     nameReserved: "That name is reserved for the game staff. Please pick another one.",
+    invalidName: "That name has invisible characters. Please pick another one.",
+    authFailed: "Sign-in did not finish. Please try again.",
     profileBanned: "Your account can no longer change its profile.",
     usernameFree: 'Available',
     save: "Save",

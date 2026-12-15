@@ -108,7 +108,7 @@ function AccountCard() {
   const [editing, setEditing] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
   const free = useUsernameCheck(editing ? username : '', profile?.username)
-  const errText = error === 'username_taken' ? t('account.usernameTaken') : error === 'name_reserved' ? t('account.nameReserved') : error === 'profile_banned' ? t('account.profileBanned') : error?.startsWith('avatar_') ? t(`account.${error.replace('avatar_', 'avatarErr.')}`) : error
+  const errText = error === 'username_taken' ? t('account.usernameTaken') : error === 'name_reserved' ? t('account.nameReserved') : error === 'profile_banned' ? t('account.profileBanned') : error === 'name_invalid' ? t('account.invalidName') : error === 'auth_failed' ? t('account.authFailed') : error?.startsWith('avatar_') ? t(`account.${error.replace('avatar_', 'avatarErr.')}`) : error
 
   if (status === 'loading') return <section className="account-card muted small">{t('account.loading')}</section>
 
