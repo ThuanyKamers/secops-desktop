@@ -1,6 +1,7 @@
 import type { RealtimeChannel } from '@supabase/supabase-js'
 import { create } from 'zustand'
 import { client, useAccount } from './cloud'
+import { stripHidden } from './text'
 
 // Player Chat and Forum, stored in Supabase (see supabase/migrations/0006_community.sql).
 // Every rule that matters (who may post, edit or delete, length and rate limits, bans,
@@ -40,7 +41,7 @@ export interface ForumThread extends Post {
 }
 
 /** Server errors the UI explains to the player; anything else is shown as a generic failure. */
-export const KNOWN_ERRORS = ['rate_limited', 'banned', 'thread_locked', 'not_moderator'] as const
+export const KNOWN_ERRORS = ['rate_limited', 'banned', 'thread_locked', 'invalid_text', 'not_moderator'] as const
 export type CommunityError = (typeof KNOWN_ERRORS)[number] | 'failed'
 
 export function errorCode(e: unknown): CommunityError {
@@ -50,7 +51,7 @@ export function errorCode(e: unknown): CommunityError {
 
 /** Trims and checks a post the way the database will. */
 export function cleanBody(text: string, max: number): string | null {
-  const body = text.replace(/\r\n/g, '\n').replace(/\n{4,}/g, '\n\n\n').trim()
+  const body = stripHidden(text).replace(/\r\n/g, '\n').replace(/\n{4,}/g, '\n\n\n').trim()
   return body.length >= 1 && body.length <= max ? body : null
 }
 

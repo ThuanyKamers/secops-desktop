@@ -8,6 +8,7 @@ import {
 } from '../core/community'
 import { AuthorName, Avatar, Composer, PostActions, PostGate, PostText, RelTime } from './CommunityParts'
 import { useErrorText } from './useErrorText'
+import { stripHidden } from '../core/text'
 
 type View = { kind: 'list' } | { kind: 'new' } | { kind: 'thread'; id: number }
 
@@ -55,7 +56,7 @@ function NewThread({ initialCategory, onDone, onCancel }: { initialCategory: For
   const [category, setCategory] = useState<ForumCategory>(initialCategory ?? 'help')
   const [title, setTitle] = useState('')
   const { err, run } = useErrorText()
-  const cleanTitle = title.trim()
+  const cleanTitle = stripHidden(title).trim()
   const titleOk = cleanTitle.length >= LIMITS.titleMin && cleanTitle.length <= LIMITS.title
   return (
     <div className="fr-new">
@@ -188,7 +189,7 @@ function ThreadView({ id, onBack }: { id: number; onBack: () => void }) {
                 submitLabel={t('community.save')}
                 onCancel={() => setEditing(false)}
                 onSend={async (body) => {
-                  const clean = title.trim()
+                  const clean = stripHidden(title).trim()
                   if (clean.length < LIMITS.titleMin) return false
                   const ok = await run(() => editThread(thread.id, { title: clean, body }))
                   if (ok) { setEditing(false); reload() }
