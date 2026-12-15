@@ -52,3 +52,5 @@ jobs:
           psql -v ON_ERROR_STOP=1 -q -f supabase/tests/rls.test.sql
           psql -v ON_ERROR_STOP=1 -q -f supabase/tests/rls_community.test.sql
           psql -v ON_ERROR_STOP=1 -q -f supabase/tests/rls_hardening.test.sql
+          psql -v ON_ERROR_STOP=1 -q -f supabase/tests/rls_attacker.test.sql
+          bash supabase/tests/race.test.sh
