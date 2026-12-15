@@ -55,7 +55,7 @@ export function Login() {
               <button className="btn ghost-light" type="submit" disabled={status === 'loading'}>{t('account.emailLink')}</button>
             </form>
             {emailSent && <p className="login-hint" role="status">{t('account.emailSent')}</p>}
-            {error && <p className="login-error" role="alert">{error}</p>}
+            {error && <p className="login-error" role="alert">{error === 'auth_failed' ? t('account.authFailed') : error}</p>}
             <div className="login-or"><span>{t('login.or')}</span></div>
             <button className="btn ghost-light" onClick={login}>{t('login.guest')}</button>
             <p className="login-hint">{t('login.guestHint')}</p>

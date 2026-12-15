@@ -4,6 +4,7 @@ import { useGame } from './store'
 import { earnedBadges } from './progress'
 import { MISSIONS } from '../content'
 import { checkAvatarFile, resizeAvatar } from './avatar'
+import { stripHidden } from './text'
 
 // Public by design: the publishable key ships with every Supabase web app.
 // What protects player data is Row Level Security, see supabase/migrations.
@@ -116,7 +117,10 @@ export function startCloud() {
   const params = new URLSearchParams(window.location.search + '&' + window.location.hash.slice(1))
   const authError = params.get('error_description')
   if (authError) {
-    useAccount.setState({ error: authError })
+    // the text comes from the URL, so anyone can put words there in a link they send:
+    // show our own message, never the link's text
+    console.warn('sign-in failed:', authError.slice(0, 200))
+    useAccount.setState({ error: 'auth_failed' })
     window.history.replaceState(null, '', window.location.pathname)
   }
   client()
@@ -187,11 +191,13 @@ export async function updateProfile(patch: Partial<CloudProfile>): Promise<boole
   const { userId } = useAccount.getState()
   if (!userId) return false
   useAccount.setState({ error: null })
+  if (patch.display_name) patch = { ...patch, display_name: stripHidden(patch.display_name).trim() || null }
   const sb = await client()
   const { data, error } = await sb.from('profiles').update(patch).eq('id', userId).select('username, display_name, avatar_url').single()
   if (error) {
-    // reserved_name / banned come from the profile check in supabase/migrations/0008_hardening.sql
-    fail(error.code === '23505' ? 'username_taken' : error.message === 'reserved_name' ? 'name_reserved' : error.message === 'banned' ? 'profile_banned' : error)
+    // reserved_name / banned come from the profile check in supabase/migrations/0008_hardening.sql,
+    // invalid_text from the hidden-character check in 0009_attacker_review.sql
+    fail(error.code === '23505' ? 'username_taken' : error.message === 'reserved_name' ? 'name_reserved' : error.message === 'banned' ? 'profile_banned' : error.message === 'invalid_text' ? 'name_invalid' : error)
     return false
   }
   useAccount.setState({ profile: data })

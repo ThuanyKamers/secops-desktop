@@ -216,6 +216,7 @@ export const ui = {
       "rate_limited": "Vous publiez trop vite. Patientez un instant et réessayez.",
       "banned": "Votre compte ne peut plus publier ici.",
       "thread_locked": "Ce sujet est verrouillé et n’accepte plus de réponses.",
+      "invalid_text": "Ce texte contient des caractères invisibles ou qui inversent le sens, ou rien de visible. Réécris-le.",
       "not_moderator": "Seule la modération peut faire cela.",
       "failed": "Cela n’a pas marché. Vérifiez votre connexion et réessayez."
     }
@@ -358,6 +359,8 @@ export const ui = {
     usernameRule: "3 à 20 caractères : minuscules, chiffres et _",
     usernameTaken: "Ce nom d'utilisateur est déjà pris.",
     nameReserved: "Ce nom est réservé à l'équipe du jeu. Choisis-en un autre.",
+    invalidName: "Ce nom contient des caractères invisibles. Choisis-en un autre.",
+    authFailed: "La connexion n’a pas abouti. Réessaie.",
     profileBanned: "Ton compte ne peut plus modifier son profil.",
     usernameFree: 'Disponible',
     save: "Enregistrer",
