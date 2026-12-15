@@ -357,6 +357,8 @@ export const ui = {
     username: "Nombre de usuario",
     usernameRule: "De 3 a 20 caracteres: minúsculas, números y _",
     usernameTaken: "Ese nombre de usuario ya está en uso.",
+    nameReserved: "Ese nombre está reservado para el equipo del juego. Elige otro.",
+    profileBanned: "Tu cuenta ya no puede cambiar su perfil.",
     usernameFree: 'Disponible',
     save: "Guardar",
     cancel: "Cancelar",

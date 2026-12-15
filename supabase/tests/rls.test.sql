@@ -21,6 +21,11 @@ do $$ begin
   assert (select count(distinct username) from public.profiles) = 3, 'usernames stay unique';
 end $$;
 
+-- The owner is found by GitHub id; re-run the seed from 0007 now that the account exists.
+insert into auth.identities (user_id, provider, provider_id) values ('11111111-1111-1111-1111-111111111111', 'github', '129984556');
+insert into public.owners (user_id)
+  select user_id from auth.identities where provider = 'github' and provider_id = '129984556' on conflict do nothing;
+
 set role authenticated;
 set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';
 
@@ -100,10 +105,7 @@ end $$;
 reset role;
 
 -- ---- project ratings ----
--- The owner is found by GitHub id; re-run the seed now that the account exists.
-insert into auth.identities (user_id, provider, provider_id) values ('11111111-1111-1111-1111-111111111111', 'github', '129984556');
-insert into public.owners (user_id)
-  select user_id from auth.identities where provider = 'github' and provider_id = '129984556' on conflict do nothing;
+-- (the owner was seeded at the top, right after the accounts were created)
 
 set role authenticated;
 set request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';
