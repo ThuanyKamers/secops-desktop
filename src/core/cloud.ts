@@ -190,7 +190,8 @@ export async function updateProfile(patch: Partial<CloudProfile>): Promise<boole
   const sb = await client()
   const { data, error } = await sb.from('profiles').update(patch).eq('id', userId).select('username, display_name, avatar_url').single()
   if (error) {
-    fail(error.code === '23505' ? 'username_taken' : error)
+    // reserved_name / banned come from the profile check in supabase/migrations/0008_hardening.sql
+    fail(error.code === '23505' ? 'username_taken' : error.message === 'reserved_name' ? 'name_reserved' : error.message === 'banned' ? 'profile_banned' : error)
     return false
   }
   useAccount.setState({ profile: data })
