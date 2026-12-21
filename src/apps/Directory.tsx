@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useGame } from '../core/store'
-import { NoMission, useRun } from './shared'
+import { NoMission } from './shared'
+import { useRun } from './useRun'
 
 export function Directory() {
   const { t } = useTranslation()

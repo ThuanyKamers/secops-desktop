@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useGame } from '../core/store'
 import type { IntelRecord } from '../core/types'
-import { NoMission, useRun } from './shared'
+import { NoMission } from './shared'
+import { useRun } from './useRun'
 
 export function ThreatIntel() {
   const { t } = useTranslation()
