@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useGame } from '../core/store'
-import { NoMission, isIPv4, isPrivateIp, useRun } from './shared'
+import { NoMission } from './shared'
+import { useRun } from './useRun'
+import { isIPv4, isPrivateIp } from '../core/format'
 
 export function Firewall() {
   const { t } = useTranslation()

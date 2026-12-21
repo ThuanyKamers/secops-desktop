@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { useGame } from '../core/store'
 import { Markdown } from '../engine/markdown'
-import { NoMission, useRun } from './shared'
+import { NoMission } from './shared'
+import { useRun } from './useRun'
 
 export function Wiki() {
   const { t } = useTranslation()

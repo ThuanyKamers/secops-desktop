@@ -154,8 +154,12 @@ export function ActivityCalendar({ history }: { history: Attempt[] }) {
   }, [])
 
   // grid starts on the Monday 25 weeks before this week's Monday
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
+  // read the clock once per mount (keeps render pure)
+  const [today] = useState(() => {
+    const d = new Date()
+    d.setHours(0, 0, 0, 0)
+    return d
+  })
   const dow = (today.getDay() + 6) % 7 // Monday = 0
   const start = new Date(today)
   start.setDate(today.getDate() - dow - (WEEKS - 1) * 7)
