@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { useGame } from '../core/store'
 import type { LogEvent } from '../core/types'
 import { QueryError, search, topValues } from '../engine/query'
-import { NoMission, useRun } from './shared'
+import { NoMission } from './shared'
+import { useRun } from './useRun'
 
 const FIELDS = ['source', 'user', 'src_ip', 'outcome', 'action', 'dst_ip', 'assigned_ip']
 const MAX_ROWS = 250
