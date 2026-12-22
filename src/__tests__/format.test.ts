@@ -12,11 +12,12 @@ describe('isIPv4 (Firewall input)', () => {
 })
 
 describe('isPrivateIp (blocks internal addresses)', () => {
-  it('flags RFC 1918 and loopback', () => {
-    for (const ip of ['10.0.0.1', '192.168.1.10', '172.16.0.1', '172.31.255.255', '127.0.0.1']) expect(isPrivateIp(ip)).toBe(true)
+  it('flags RFC 1918, loopback, link-local, CGNAT and 0/8', () => {
+    for (const ip of ['10.0.0.1', '192.168.1.10', '172.16.0.1', '172.31.255.255', '127.0.0.1', '0.0.0.0', '169.254.169.254', '100.64.0.1', '100.127.255.255'])
+      expect(isPrivateIp(ip)).toBe(true)
   })
   it('does not flag public or documentation ranges', () => {
-    for (const ip of ['203.0.113.45', '172.15.0.1', '172.32.0.1', '8.8.8.8', '11.0.0.1']) expect(isPrivateIp(ip)).toBe(false)
+    for (const ip of ['203.0.113.45', '172.15.0.1', '172.32.0.1', '8.8.8.8', '11.0.0.1', '100.63.255.255', '100.128.0.1', '169.253.0.1']) expect(isPrivateIp(ip)).toBe(false)
   })
 })
 
