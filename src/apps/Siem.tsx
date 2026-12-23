@@ -41,6 +41,7 @@ export function Siem() {
   const [to, setTo] = useState('')
   const [query, setQuery] = useState<{ q: string; from: string; to: string } | null>(null)
   const [expanded, setExpanded] = useState<number | null>(null)
+  const toggle = (i: number) => setExpanded((cur) => (cur === i ? null : i))
 
   const result = useMemo(() => {
     if (!run || !query) return null
@@ -123,7 +124,17 @@ export function Siem() {
                 {events.slice(0, MAX_ROWS).map((e, i) => {
                   const { timestamp, source, ...rest } = e
                   return (
-                    <li key={i} className={expanded === i ? 'open' : ''} onClick={() => setExpanded(expanded === i ? null : i)}>
+                    <li
+                      key={i}
+                      className={expanded === i ? 'open' : ''}
+                      tabIndex={0}
+                      aria-expanded={expanded === i}
+                      onClick={() => toggle(i)}
+                      onKeyDown={(ev) => {
+                        if (ev.target !== ev.currentTarget) return
+                        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggle(i) }
+                      }}
+                    >
                       <span className="mono ts">{timestamp.replace('T', ' ').replace('Z', '')}</span>
                       <span className={`src src-${source}`}>{source}</span>
                       <span className="kv mono">
