@@ -4,6 +4,9 @@ import type { ReactNode } from 'react'
 
 type LinkHandler = (target: string) => void
 
+/** Only these schemes become external links; anything else is shown as plain text. */
+const SAFE_EXTERNAL = /^(https?:\/\/|mailto:)/i
+
 function inline(text: string, onLink: LinkHandler, key = 0): ReactNode[] {
   const out: ReactNode[] = []
   const re = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g
@@ -26,8 +29,11 @@ function inline(text: string, onLink: LinkHandler, key = 0): ReactNode[] {
             {lm[1]}
           </a>,
         )
-      } else {
+      } else if (SAFE_EXTERNAL.test(href)) {
         out.push(<a key={k} href={href} target="_blank" rel="noreferrer">{lm[1]}</a>)
+      } else {
+        // javascript:, data: and other schemes are never turned into links
+        out.push(lm[1])
       }
     }
     last = m.index + tok.length
