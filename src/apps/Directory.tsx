@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useGame } from '../core/store'
 import { NoMission } from './shared'
 import { useRun } from './useRun'
+import { rowActivation } from './a11y'
 
 export function Directory() {
   const { t } = useTranslation()
@@ -32,7 +33,7 @@ export function Directory() {
             </thead>
             <tbody>
               {people.map((e) => (
-                <tr key={e.username} className={sel === e.username ? 'selected' : ''} onClick={() => setSel(e.username)}>
+                <tr key={e.username} className={sel === e.username ? 'selected' : ''} {...rowActivation(() => setSel(e.username), sel === e.username)}>
                   <td>{e.name}</td>
                   <td className="mono">{e.username}</td>
                   <td>{e.department}</td>
