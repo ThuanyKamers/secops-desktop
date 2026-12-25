@@ -4,6 +4,7 @@ import { PLAYER, useGame } from '../core/store'
 import type { Alert, Severity } from '../core/types'
 import { NoMission } from './shared'
 import { useRun } from './useRun'
+import { rowActivation } from './a11y'
 import { fmtDateTime, fmtTime } from '../core/format'
 import { BADGES, LEVELS, playerStats } from '../core/progress'
 import { MISSIONS } from '../content'
@@ -182,7 +183,7 @@ export function SocDashboard() {
             </thead>
             <tbody>
               {alerts.map((a) => (
-                <tr key={a.id} className={selected === a.id ? 'selected' : ''} onClick={() => { setSelected(a.id); setReporting(false) }}>
+                <tr key={a.id} className={selected === a.id ? 'selected' : ''} {...rowActivation(() => { setSelected(a.id); setReporting(false) }, selected === a.id)}>
                   <td><span className={`sev sev-${a.severity}`}>{t(`severity.${a.severity}`)}</span></td>
                   <td className="mono">{a.id}</td>
                   <td>{mt(a.titleKey)}</td>
