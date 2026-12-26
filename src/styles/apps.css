@@ -10,6 +10,8 @@ table.grid { width: 100%; border-collapse: collapse; font-size: 13px; }
 .grid td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .grid tbody tr { cursor: pointer; }
 .grid tbody tr:hover { background: var(--bg-2); }
+/* rows sit inside scrolling panels: draw the focus ring inside so it is not clipped */
+.grid tbody tr:focus-visible, .events li:focus-visible { outline-offset: -2px; }
 .grid tbody tr.selected { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 10px 0; font-size: 13px; }
 dt { color: var(--fg-2); }
