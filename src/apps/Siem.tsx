@@ -5,6 +5,7 @@ import type { LogEvent } from '../core/types'
 import { QueryError, search, topValues } from '../engine/query'
 import { NoMission } from './shared'
 import { useRun } from './useRun'
+import { rowActivation } from './a11y'
 
 const FIELDS = ['source', 'user', 'src_ip', 'outcome', 'action', 'dst_ip', 'assigned_ip']
 const MAX_ROWS = 250
@@ -127,13 +128,8 @@ export function Siem() {
                     <li
                       key={i}
                       className={expanded === i ? 'open' : ''}
-                      tabIndex={0}
                       aria-expanded={expanded === i}
-                      onClick={() => toggle(i)}
-                      onKeyDown={(ev) => {
-                        if (ev.target !== ev.currentTarget) return
-                        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggle(i) }
-                      }}
+                      {...rowActivation(() => toggle(i))}
                     >
                       <span className="mono ts">{timestamp.replace('T', ' ').replace('Z', '')}</span>
                       <span className={`src src-${source}`}>{source}</span>
