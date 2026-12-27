@@ -80,9 +80,10 @@ The project follows a small secure SDLC, so the code is held to the same standar
 - **Missions are data.** Each mission lives in `src/content/missions/<id>/` and declares its alerts, logs, threat intel records, Wiki pages, report fields and grading rules. The desktop and apps are generic and render whatever the active mission provides.
 - **SIEM engine:** a small in-memory query language (`field=value`, `AND`/`OR`/`NOT`, wildcards, numeric comparisons, free text, time range) in `src/engine/query.ts`.
 - **Terminal:** a small read-only shell in `src/engine/shell.ts` over each mission's fake server: files with Unix permissions, pipes, `&&`, redirection into `~`, globs, Tab completion, and about 30 commands (`grep`, `awk`, `sort`, `uniq`, `cut`, `ps`, `ss`, `last`, `sha256sum`...).
+- **Accessibility:** the alert queue, Directory and SIEM results work with the keyboard (Tab, then Enter or Space) through `src/apps/a11y.ts`, every form field has a label, and focus is always visible.
 - **Chat and Forum:** `src/core/community.ts` talks to Supabase; the chat updates live over Supabase Realtime.
 - **Progression:** XP, levels and badges are computed from mission attempts in `src/core/progress.ts`; only the best attempt per mission gives XP, so replays can't farm points. Signed-in players sync attempts to Supabase and appear in the global ranking.
-- **Tests:** Vitest covers the SIEM query engine, the Terminal shell, each mission's logs and grading, XP and badge progression, the Chat and Forum helpers, and checks that every language has the same translation keys (and that no `t('...')` key is missing). Lint runs with oxlint.
+- **Tests:** Vitest covers the SIEM query engine, the Terminal shell, each mission's logs and grading, XP and badge progression, the Chat and Forum helpers, the Wiki Markdown renderer (no `javascript:` links, raw HTML stays escaped), the Firewall's address checks, keyboard access to clickable rows, and checks that every language has the same translation keys (and that no `t('...')` key is missing). Lint runs with oxlint with zero warnings.
 
 ```bash
 npm install
