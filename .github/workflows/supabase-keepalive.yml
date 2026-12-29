@@ -1,0 +1,46 @@
+name: Supabase keep-alive
+
+# Supabase pauses free projects that see too little activity for 7 days, which would take
+# the ranking, Chat and Forum offline. This job reads public data a few times a day and
+# doubles as an uptime check: it fails (and GitHub emails the owner) if the API stops answering.
+on:
+  schedule:
+    - cron: '23 1,7,13,19 * * *'   # 4x por dia, a cada 6 horas (UTC)
+  workflow_dispatch:
+  pull_request:
+    paths: [.github/workflows/supabase-keepalive.yml]
+
+permissions: {}
+
+concurrency:
+  group: supabase-keepalive
+
+jobs:
+  ping:
+    name: Query the database
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      # Same public values as src/core/cloud.ts. Read-only here; Row Level Security applies.
+      SUPABASE_URL: https://secdwzevrkspozkaehgt.supabase.co
+      SUPABASE_KEY: sb_publishable_xnUD89cIsZfcHSJIRkhmtw_LRlHEzfY
+    steps:
+      - name: Read public tables and the ranking
+        run: |
+          set -euo pipefail
+          query() {
+            local label="$1"; shift
+            echo "== $label"
+            curl --fail-with-body --silent --show-error --max-time 30 \
+              --retry 4 --retry-delay 10 --retry-all-errors \
+              -H "apikey: $SUPABASE_KEY" -o body.json -w 'HTTP %{http_code}\n' "$@" \
+              || { cat body.json; exit 1; }
+            jq -e 'type == "array"' body.json > /dev/null
+            echo "rows: $(jq length body.json)"
+          }
+          query missions "$SUPABASE_URL/rest/v1/missions?select=id"
+          test "$(jq length body.json)" -gt 0
+          query badges "$SUPABASE_URL/rest/v1/badges?select=id"
+          query forum "$SUPABASE_URL/rest/v1/forum_threads?select=id&limit=20"
+          query ranking -X POST -H 'Content-Type: application/json' \
+            -d '{"max_rows": 10}' "$SUPABASE_URL/rest/v1/rpc/leaderboard"
