@@ -12,6 +12,8 @@ const SUPABASE_URL = 'https://secdwzevrkspozkaehgt.supabase.co'
 const SUPABASE_KEY = 'sb_publishable_xnUD89cIsZfcHSJIRkhmtw_LRlHEzfY'
 
 export const USERNAME_RE = /^[a-z0-9_]{3,20}$/
+/** Same limit as the profiles.display_name check in supabase/migrations/0001_players.sql. */
+export const DISPLAY_NAME_MAX = 24
 
 export interface CloudProfile {
   username: string
