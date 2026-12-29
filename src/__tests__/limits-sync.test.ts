@@ -3,7 +3,7 @@
 // the server). These tests read the SQL migrations and fail when the two drift apart.
 import { describe, expect, it } from 'vitest'
 import { LIMITS } from '../core/community'
-import { RATING_COMMENT_MAX, USERNAME_RE } from '../core/cloud'
+import { DISPLAY_NAME_MAX, RATING_COMMENT_MAX, USERNAME_RE } from '../core/cloud'
 
 const files = import.meta.glob('../../supabase/migrations/*.sql', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
 const sql = Object.keys(files).sort().map((f) => files[f]).join('\n')
@@ -20,6 +20,10 @@ function columnCheck(table: string, column: string): string {
 describe('browser limits match the database rules', () => {
   it('username format', () => {
     expect(columnCheck('profiles', 'username')).toContain(`'${USERNAME_RE.source}'`)
+  })
+
+  it('display name length', () => {
+    expect(columnCheck('profiles', 'display_name')).toContain(`char_length(display_name) between 1 and ${DISPLAY_NAME_MAX}`)
   })
 
   it('chat message length', () => {

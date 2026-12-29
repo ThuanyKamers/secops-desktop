@@ -5,6 +5,7 @@ import { MISSIONS, getMission } from '../content'
 import { BADGES, BADGE_XP, LEVELS, playerStats, streaks } from '../core/progress'
 import { ActivityCalendar, ScoreChart } from './ProfileCharts'
 import {
+  DISPLAY_NAME_MAX,
   USERNAME_RE,
   isUsernameFree,
   deleteAccount,
@@ -232,7 +233,7 @@ export function Profile() {
             }}
             placeholder={t('profile.defaultName')}
             aria-label={t('profile.nameLabel')}
-            maxLength={24}
+            maxLength={DISPLAY_NAME_MAX}
           />
           <p className="pf-level">
             {t('profile.level', { level })} · <strong>{t(`levels.${levelIdx}`)}</strong>
