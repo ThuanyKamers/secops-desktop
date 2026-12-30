@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { attemptFlags, earnedBadges, levelOf, playerStats, streaks, type Attempt } from '../core/progress'
+import { activityByDay, attemptFlags, dayKey, earnedBadges, levelOf, playerStats, streaks, type Attempt } from '../core/progress'
 import { MISSIONS } from '../content'
 import { soc01 } from '../content/missions/soc-01-vpn-bruteforce/mission'
 
@@ -60,5 +60,34 @@ describe('streaks', () => {
   })
   it('several missions on one day count once', () => {
     expect(streaks([on('2026-11-27'), on('2026-11-27')], now).current).toBe(1)
+  })
+  it('runs across the end of a month and of a year', () => {
+    const h = [on('2026-11-29'), on('2026-11-30'), on('2026-12-01'), on('2026-12-30'), on('2026-12-31'), on('2027-01-01'), on('2027-01-02')]
+    expect(streaks(h, new Date('2027-01-02T09:00:00'))).toMatchObject({ current: 4, best: 4, playedToday: true })
+    expect(streaks(h.slice(0, 3), new Date('2026-12-01T20:00:00')).current).toBe(3)
+  })
+  it('runs across February 29 in a leap year', () => {
+    const h = [on('2028-02-28'), on('2028-02-29'), on('2028-03-01')]
+    expect(streaks(h, new Date('2028-03-01T10:00:00')).current).toBe(3)
+  })
+  it('is zero with no history', () => {
+    expect(streaks([], now)).toEqual({ current: 0, best: 0, playedToday: false })
+  })
+})
+
+describe('activity calendar', () => {
+  it('dayKey uses the local calendar day, zero-padded', () => {
+    expect(dayKey(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05')
+    expect(dayKey(new Date(2026, 11, 31, 0, 1))).toBe('2026-12-31')
+  })
+  it('counts attempts per day', () => {
+    const at = (y: number, m: number, d: number, h: number) => att({ at: new Date(y, m - 1, d, h).toISOString() })
+    const m = activityByDay([at(2026, 12, 30, 8), at(2026, 12, 30, 22), at(2026, 12, 31, 1)])
+    expect(m.get('2026-12-30')).toBe(2)
+    expect(m.get('2026-12-31')).toBe(1)
+    expect(m.size).toBe(2)
+  })
+  it('the top level has full progress and no next level', () => {
+    expect(levelOf(1_000_000)).toMatchObject({ level: 10, next: null, progress: 1 })
   })
 })
