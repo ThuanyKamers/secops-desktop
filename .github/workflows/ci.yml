@@ -22,6 +22,7 @@ jobs:
       - run: npm test
       - run: npx oxlint src
       - run: npm run build
+      - run: npm run check:csp
 
   database:
     name: Database security tests
