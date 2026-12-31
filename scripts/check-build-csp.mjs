@@ -40,8 +40,9 @@ if (!meta) {
   }
 }
 
-for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
-  if (!/\bsrc=/.test(m[1]) && m[2].trim()) problems.push('inline <script> found; the CSP would block it')
+// Only opening tags are inspected: every <script> must load a file with src=. No closing-tag parsing.
+for (const m of html.matchAll(/<script\b([^>]*)>/gi)) {
+  if (!/\bsrc\s*=/i.test(m[1])) problems.push('inline <script> found; the CSP would block it')
 }
 
 if (problems.length) {
