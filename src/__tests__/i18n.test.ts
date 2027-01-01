@@ -20,6 +20,12 @@ function keys(o: unknown, prefix = ''): string[] {
   return Object.entries(o).flatMap(([k, v]) => keys(v, prefix ? `${prefix}.${k}` : k)).sort()
 }
 
+function leaves(o: unknown, prefix = '', out: Record<string, string> = {}): Record<string, string> {
+  if (typeof o !== 'object' || o === null) out[prefix] = String(o)
+  else for (const [k, v] of Object.entries(o)) leaves(v, prefix ? `${prefix}.${k}` : k, out)
+  return out
+}
+
 describe('translations', () => {
   const sets = { pt: [pt, m_pt, m2_pt], es: [es, m_es, m2_es], de: [de, m_de, m2_de], fr: [fr, m_fr, m2_fr] } as const
   for (const [lang, [ui, mission, mission2]] of Object.entries(sets)) {
@@ -27,6 +33,15 @@ describe('translations', () => {
       expect(keys(ui)).toEqual(keys(en))
       expect(keys(mission)).toEqual(keys(m_en))
       expect(keys(mission2)).toEqual(keys(m2_en))
+    })
+    it(`${lang} has no English sentences left untranslated`, () => {
+      // A value identical to English is fine for names, commands and IDs, but not for a sentence.
+      const sentence = /[a-z]{4,} [a-z]{3,} [a-z]{3,}/i
+      const same = [[en, ui], [m_en, mission], [m2_en, mission2]].flatMap(([a, b]) => {
+        const l = leaves(b)
+        return Object.entries(leaves(a)).filter(([k, v]) => sentence.test(v) && l[k] === v).map(([k]) => k)
+      })
+      expect(same).toEqual([])
     })
   }
 })
